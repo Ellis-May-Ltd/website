@@ -1,15 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
-import { site } from '../site.config';
 ---
 
 <Base title="Contact" description="Get in touch about service design, research, specifications, automation or websites.">
   <div class="wrap page-head">
     <h1>Get in touch</h1>
-    <p class="lede">
-      Tell me a little about what you're working on. I'll reply within two working days. You can also email
-      <a href={`mailto:${site.email}`}>{site.email}</a>.
-    </p>
   </div>
   <div class="wrap">
     <!-- Netlify picks this form up automatically and emails each message (see README) -->
@@ -51,12 +46,13 @@ import { site } from '../site.config';
   }
   label {
     display: block;
-    font-weight: 600;
+    font-weight: 500;
+    color: var(--navy);
     margin-bottom: 0.4rem;
   }
   .opt {
     font-weight: 400;
-    color: var(--ink-soft);
+    color: var(--grey);
   }
   input,
   textarea {
@@ -65,13 +61,13 @@ import { site } from '../site.config';
     font-size: 1rem;
     color: var(--ink);
     background: var(--surface);
-    border: 1.5px solid #9aaab4;
+    border: 1.5px solid var(--grey);
     border-radius: 6px;
     padding: 0.7rem 0.85rem;
   }
   input:focus-visible,
   textarea:focus-visible {
-    border-color: var(--clarity);
+    border-color: var(--blue);
   }
   textarea {
     resize: vertical;
@@ -79,7 +75,7 @@ import { site } from '../site.config';
   }
   .privacy {
     font-size: var(--step--1);
-    color: var(--ink-soft);
+    color: var(--grey);
     margin-bottom: 1.5rem;
   }
 </style>

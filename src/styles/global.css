@@ -1,20 +1,18 @@
-@import '@fontsource-variable/schibsted-grotesk';
-@import '@fontsource-variable/source-serif-4';
-@import '@fontsource-variable/source-serif-4/wght-italic.css';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/inter/wght-italic.css';
 
+/* Ellis May brand colours (see the brand guide) */
 :root {
-  --ground: #f6f7f5;
+  --navy: #13254a; /* primary: headings, buttons, dark backgrounds */
+  --blue: #2f6fed; /* accent: small highlights, underlines, focus, the lines animation */
+  --blue-light: #7ea6f7; /* accent on navy backgrounds only */
+  --ink: #2b2a27; /* body text */
+  --grey: #5a5853; /* secondary text, labels and captions */
+  --stone: #d9d5cc; /* lines and dividers */
+  --paper: #f6f5f1; /* page and section backgrounds */
   --surface: #ffffff;
-  --ink: #15233f;
-  --ink-soft: #4a5872;
-  --rule: #d5dde0;
-  --tangle: #aebdc4;
-  --clarity: #2c7a6b;
-  --clarity-deep: #1f5c50;
-  --marker: #f2c14e;
 
-  --sans: 'Schibsted Grotesk Variable', system-ui, sans-serif;
-  --serif: 'Source Serif 4 Variable', Georgia, serif;
+  --sans: 'Inter Variable', Arial, sans-serif;
 
   /* Type scale: 16px base, ratio ~1.25 */
   --step--1: 0.875rem;
@@ -41,11 +39,11 @@ html {
 
 body {
   margin: 0;
-  background: var(--ground);
+  background: var(--paper);
   color: var(--ink);
-  font-family: var(--serif);
+  font-family: var(--sans);
   font-size: var(--step-0);
-  line-height: 1.65;
+  line-height: 1.6;
   font-optical-sizing: auto;
 }
 
@@ -53,6 +51,7 @@ h1,
 h2,
 h3 {
   font-family: var(--sans);
+  color: var(--navy);
   line-height: 1.1;
   letter-spacing: -0.02em;
   margin: 0 0 0.5em;
@@ -60,24 +59,26 @@ h3 {
 }
 h1 {
   font-size: var(--step-4);
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.035em;
 }
 h2 {
   font-size: var(--step-3);
-  font-weight: 650;
+  font-weight: 600;
 }
 h3 {
   font-size: var(--step-1);
-  font-weight: 650;
+  font-weight: 600;
 }
 
 p {
   margin: 0 0 1em;
 }
 
+/* Link text is navy (blue text is too faint on paper); the underline carries the blue accent */
 a {
-  color: var(--clarity-deep);
+  color: var(--navy);
+  text-decoration-color: var(--blue);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.18em;
 }
@@ -86,7 +87,7 @@ a:hover {
 }
 
 :focus-visible {
-  outline: 3px solid var(--marker);
+  outline: 3px solid var(--blue);
   outline-offset: 2px;
   border-radius: 2px;
 }
@@ -106,7 +107,7 @@ img {
 .lede {
   font-size: var(--step-1);
   line-height: 1.5;
-  color: var(--ink-soft);
+  color: var(--grey);
   max-width: 38em;
 }
 
@@ -134,7 +135,7 @@ img {
 .prose blockquote {
   margin: 2rem 0;
   padding-left: 1.25rem;
-  border-left: 3px solid var(--clarity);
+  border-left: 3px solid var(--blue);
   font-style: italic;
 }
 
@@ -143,7 +144,7 @@ img {
   margin: 2rem 0;
   padding: 1.5rem;
   background: var(--surface);
-  border: 1px solid var(--rule);
+  border: 1px solid var(--stone);
   border-radius: 6px;
   overflow-x: auto;
 }
@@ -155,9 +156,9 @@ pre:has(> code.language-mermaid) {
   margin: 2rem 0;
   padding: 1.5rem;
   background: var(--surface);
-  border: 1px solid var(--rule);
+  border: 1px solid var(--stone);
   border-radius: 6px;
-  color: var(--ink-soft);
+  color: var(--grey);
   font-size: var(--step--1);
   white-space: pre-wrap;
 }
@@ -165,18 +166,18 @@ pre:has(> code.language-mermaid) {
 .button {
   display: inline-block;
   font-family: var(--sans);
-  font-weight: 600;
+  font-weight: 500;
   font-size: var(--step-0);
   padding: 0.8em 1.4em;
-  background: var(--clarity);
+  background: var(--navy);
   color: #fff;
   border: 0;
-  border-radius: 999px;
+  border-radius: 6px;
   text-decoration: none;
   cursor: pointer;
 }
 .button:hover {
-  background: var(--clarity-deep);
+  background: var(--blue);
 }
 
 .page-head {
@@ -186,11 +187,26 @@ pre:has(> code.language-mermaid) {
   font-size: clamp(2.25rem, 5vw, 3.5rem);
 }
 
+/* "Coming soon" label used on pages that aren't ready yet */
+.coming-soon {
+  display: inline-block;
+  font-weight: 500;
+  font-size: var(--step--1);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--navy);
+  background: var(--surface);
+  border: 1px solid var(--stone);
+  border-left: 3px solid var(--blue);
+  padding: 0.35em 0.8em;
+  margin: 0;
+}
+
 .section {
   padding-block: clamp(3rem, 7vw, 5.5rem);
 }
 .section + .section {
-  border-top: 1px solid var(--rule);
+  border-top: 1px solid var(--stone);
 }
 
 .visually-hidden {

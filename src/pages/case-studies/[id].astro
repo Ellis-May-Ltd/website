@@ -5,6 +5,10 @@ import { render } from 'astro:content';
 import { getCaseStudies } from '../../lib/content';
 
 export async function getStaticPaths() {
+  // Case studies are switched off while the site shows "Coming soon".
+  // To bring them back, change false to true.
+  const showCaseStudies = false;
+  if (!showCaseStudies) return [];
   const items = await getCaseStudies();
   return items.map((entry) => ({ params: { id: entry.id }, props: { entry } }));
 }
@@ -42,7 +46,7 @@ const { title, client, year, summary, services, cover, coverAlt, draft } = entry
 <style>
   .client {
     font-family: var(--sans);
-    color: var(--ink-soft);
+    color: var(--grey);
     margin-bottom: 0.75rem;
   }
   h1 {
@@ -51,13 +55,13 @@ const { title, client, year, summary, services, cover, coverAlt, draft } = entry
   .tags {
     font-family: var(--sans);
     font-size: var(--step--1);
-    color: var(--clarity-deep);
+    color: var(--navy);
   }
   .draft {
     font-family: var(--sans);
     font-size: 0.8rem;
     display: inline-block;
-    background: var(--marker);
+    background: var(--blue-light);
     padding: 0.15em 0.6em;
     border-radius: 3px;
   }

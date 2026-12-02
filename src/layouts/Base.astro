@@ -25,8 +25,10 @@ const legal = [
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={new URL(path, Astro.site)} />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <meta name="theme-color" content="#15233f" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#13254a" />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
@@ -37,9 +39,8 @@ const legal = [
     <a class="skip visually-hidden" href="#main">Skip to content</a>
     <header class="site-header">
       <div class="wrap bar">
-        <a class="wordmark" href="/" aria-label={`${site.fullName}, home`}>
-          <span class="wm-name">{site.name}</span>
-          <span class="wm-sub">Consulting</span>
+        <a class="wordmark" href="/">
+          <img src="/brand/ellismay-lockup-light.svg" alt={`${site.fullName}, home`} width="1023" height="196" />
         </a>
         <nav aria-label="Main">
           <ul>
@@ -64,7 +65,7 @@ const legal = [
     <footer class="site-footer">
       <div class="wrap foot">
         <div>
-          <p class="foot-name">{site.fullName}</p>
+          <img class="foot-logo" src="/brand/ellismay-lockup-dark.svg" alt={site.fullName} width="1023" height="196" loading="lazy" />
           <p>{site.location}</p>
         </div>
         <div>
@@ -95,13 +96,13 @@ const legal = [
             startOnLoad: false,
             theme: 'base',
             themeVariables: {
-              fontFamily: 'Schibsted Grotesk Variable, system-ui, sans-serif',
+              fontFamily: 'Inter Variable, Arial, sans-serif',
               fontSize: '15px',
-              primaryColor: '#e6f0ed',
-              primaryBorderColor: '#2c7a6b',
-              primaryTextColor: '#15233f',
-              lineColor: '#4a5872',
-              secondaryColor: '#f6f7f5',
+              primaryColor: '#e9effd',
+              primaryBorderColor: '#2f6fed',
+              primaryTextColor: '#13254a',
+              lineColor: '#5a5853',
+              secondaryColor: '#f6f5f1',
               tertiaryColor: '#ffffff',
             },
           });
@@ -121,13 +122,13 @@ const legal = [
     height: auto;
     clip: auto;
     padding: 0.5rem 1rem;
-    background: var(--marker);
-    color: var(--ink);
+    background: var(--navy);
+    color: #fff;
     z-index: 10;
   }
   .site-header {
-    border-bottom: 1px solid var(--rule);
-    background: var(--ground);
+    border-bottom: 1px solid var(--stone);
+    background: var(--surface);
   }
   .bar {
     display: flex;
@@ -137,22 +138,14 @@ const legal = [
     flex-wrap: wrap;
     padding-block: 1.1rem;
   }
+  /* Logo lockup: keep above the brand's 120px minimum width */
   .wordmark {
-    font-family: var(--sans);
-    text-decoration: none;
-    color: var(--ink);
-    display: flex;
-    align-items: baseline;
-    gap: 0.4em;
+    display: block;
+    padding-block: 0.25rem;
   }
-  .wm-name {
-    font-weight: 750;
-    font-size: 1.35rem;
-    letter-spacing: -0.03em;
-  }
-  .wm-sub {
-    font-weight: 450;
-    color: var(--ink-soft);
+  .wordmark img {
+    width: clamp(12rem, 40vw, 15rem);
+    height: auto;
   }
   nav ul {
     list-style: none;
@@ -166,26 +159,30 @@ const legal = [
     font-family: var(--sans);
     font-weight: 500;
     font-size: 0.98rem;
-    color: var(--ink);
+    color: var(--navy);
     text-decoration: none;
     padding-block: 0.3em;
     border-bottom: 2px solid transparent;
   }
   nav a:hover {
-    border-bottom-color: var(--tangle);
+    border-bottom-color: var(--stone);
   }
   nav a[aria-current='page'] {
-    border-bottom-color: var(--clarity);
+    border-bottom-color: var(--blue);
   }
   .site-footer {
-    background: var(--ink);
-    color: #d7deea;
+    background: var(--navy);
+    color: #dfe5f0;
     margin-top: clamp(3rem, 8vw, 6rem);
     font-family: var(--sans);
     font-size: var(--step--1);
   }
   .site-footer a {
     color: #fff;
+    text-decoration-color: var(--blue-light);
+  }
+  .site-footer :focus-visible {
+    outline-color: var(--blue-light);
   }
   .foot {
     display: grid;
@@ -196,12 +193,12 @@ const legal = [
   .foot p {
     margin: 0 0 0.35em;
   }
-  .foot-name {
-    font-weight: 700;
-    color: #fff;
-    font-size: 1rem;
+  .foot-logo {
+    width: 13rem;
+    height: auto;
+    margin-bottom: 1rem;
   }
   .foot-legal {
-    color: #a9b4c7;
+    color: #b9c3d6;
   }
 </style>
