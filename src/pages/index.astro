@@ -25,6 +25,11 @@ import { site } from '../site.config';
     padding-bottom: clamp(2.5rem, 6vw, 4rem);
     overflow: hidden;
   }
+  /* Keep the text above the lines, which are pulled up underneath it */
+  .hero .wrap {
+    position: relative;
+    z-index: 1;
+  }
   .hero h1 {
     max-width: 11em;
     margin-bottom: 0.6em;
@@ -33,7 +38,7 @@ import { site } from '../site.config';
     margin-top: 2rem;
   }
   .lines {
-    margin-top: clamp(2.5rem, 6vw, 4.5rem);
+    margin-top: clamp(-7rem, -8vw, -3rem);
     padding-inline: clamp(0rem, 2vw, 2rem);
     max-width: 90rem;
     margin-inline: auto;

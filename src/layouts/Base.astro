@@ -40,7 +40,7 @@ const legal = [
     <header class="site-header">
       <div class="wrap bar">
         <a class="wordmark" href="/">
-          <img src="/brand/ellismay-lockup-light.svg" alt={`${site.fullName}, home`} width="1023" height="196" />
+          <img src="/brand/ellismay-mark-light.svg" alt={`${site.fullName}, home`} width="48" height="48" />
         </a>
         <nav aria-label="Main">
           <ul>
@@ -138,14 +138,14 @@ const legal = [
     flex-wrap: wrap;
     padding-block: 1.1rem;
   }
-  /* Logo lockup: keep above the brand's 120px minimum width */
+  /* Logo mark on its own (no name), above the brand's 24px minimum */
   .wordmark {
     display: block;
     padding-block: 0.25rem;
   }
   .wordmark img {
-    width: clamp(12rem, 40vw, 15rem);
-    height: auto;
+    width: 3rem;
+    height: 3rem;
   }
   nav ul {
     list-style: none;
