@@ -39,12 +39,12 @@ const { items } = Astro.props;
   }
   .case {
     padding-block: 2rem;
-    border-top: 1px solid var(--rule);
+    border-top: 1px solid var(--stone);
     display: grid;
     gap: 1.5rem;
   }
   .case:last-child {
-    border-bottom: 1px solid var(--rule);
+    border-bottom: 1px solid var(--stone);
   }
   @media (min-width: 50rem) {
     .case.has-cover {
@@ -61,7 +61,7 @@ const { items } = Astro.props;
   .client {
     font-family: var(--sans);
     font-size: var(--step--1);
-    color: var(--ink-soft);
+    color: var(--grey);
     margin-bottom: 0.4rem;
   }
   h3 {
@@ -75,7 +75,7 @@ const { items } = Astro.props;
   }
   h3 a:hover {
     text-decoration: underline;
-    text-decoration-color: var(--clarity);
+    text-decoration-color: var(--blue);
   }
   .summary {
     max-width: var(--measure);
@@ -85,7 +85,7 @@ const { items } = Astro.props;
     font-family: var(--sans);
     font-size: 0.8rem;
     display: inline-block;
-    background: var(--marker);
+    background: var(--blue-light);
     padding: 0.15em 0.6em;
     border-radius: 3px;
     margin: 0.75rem 0 0;

@@ -12,7 +12,9 @@ Perry's consulting website (Ellis May Consulting). Astro static site, deployed b
   - `src/content/pages/about.md` contains `title`, `intro` and `photo?`/`photoAlt?`.
 - `draft: true` and `placeholder: true` items are hidden when `CONTEXT=production` (Netlify's live build) and shown everywhere else.
 - Mermaid code blocks in Markdown are rendered client-side by the script in `src/layouts/Base.astro`. Prefer `flowchart TD` because left-to-right diagrams get too small in the text column.
-- The design tokens are in `src/styles/global.css`: navy `--ink`, teal `--clarity`, grey-blue `--tangle` and yellow `--marker` (focus and labels only). Headings use Schibsted Grotesk and body text uses Source Serif 4, both self-hosted.
+- The design follows the Ellis May brand guide. Colour tokens are in `src/styles/global.css`: navy `--navy` (headings, buttons, footer), blue `--blue` (small accents only: underlines, focus, lines animation), `--blue-light` (accent on navy only), `--ink` (body text), `--grey` (secondary text), `--stone` (dividers) and `--paper` (background). Blue text fails contrast on paper, so link text stays navy with a blue underline. Everything uses Inter (self-hosted via `@fontsource-variable/inter`).
+- Logo files are in `public/brand/` (lockup light for the header, dark for the footer). Favicons are in `public/`. `public/brand/ellismay-email-mark.png` is used by the Outlook email signature, so don't move it.
+- The site currently shows "Coming soon" on Services, Case studies, About and Testimonials (`src/components/ComingSoon.astro`). Their content is still in `src/content/`. To bring a page back, restore its file in `src/pages/` from git history (commit 84a5297), and for case studies set `showCaseStudies` to true in `src/pages/case-studies/[id].astro`.
 - The contact form is a Netlify Form named `contact` in `src/pages/contact.astro`. Keep `data-netlify`, the hidden `form-name` input and the honeypot when editing it.
 
 ## Rules
