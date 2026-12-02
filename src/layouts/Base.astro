@@ -1,0 +1,207 @@
+---
+import '../styles/global.css';
+import { site, nav } from '../site.config';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const { title, description = site.description } = Astro.props;
+const pageTitle = title ? `${title} | ${site.fullName}` : `${site.fullName} | ${site.tagline}`;
+const path = Astro.url.pathname;
+const year = new Date().getFullYear();
+const legal = [
+  site.legalName,
+  site.companyNumber && `Registered in England and Wales, company number ${site.companyNumber}`,
+  site.registeredOffice && `Registered office: ${site.registeredOffice}`,
+].filter(Boolean);
+---
+
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={new URL(path, Astro.site)} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#15233f" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={new URL(path, Astro.site)} />
+    <meta property="og:locale" content="en_GB" />
+  </head>
+  <body>
+    <a class="skip visually-hidden" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap bar">
+        <a class="wordmark" href="/" aria-label={`${site.fullName}, home`}>
+          <span class="wm-name">{site.name}</span>
+          <span class="wm-sub">Consulting</span>
+        </a>
+        <nav aria-label="Main">
+          <ul>
+            {
+              nav.map((item) => (
+                <li>
+                  <a href={item.href} aria-current={path.startsWith(item.href) ? 'page' : undefined}>
+                    {item.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap foot">
+        <div>
+          <p class="foot-name">{site.fullName}</p>
+          <p>{site.location}</p>
+        </div>
+        <div>
+          <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
+          {site.linkedin && <p><a href={site.linkedin}>LinkedIn</a></p>}
+          <p><a href="/privacy/">Privacy</a></p>
+        </div>
+        <div class="foot-legal">
+          <p>© {year} {site.legalName || site.fullName}</p>
+          {legal.slice(1).map((line) => <p>{line}</p>)}
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Draw any Mermaid diagrams on the page. The library only loads when a diagram exists.
+      const blocks = document.querySelectorAll('pre > code.language-mermaid');
+      if (blocks.length) {
+        const nodes = [...blocks].map((code) => {
+          const div = document.createElement('div');
+          div.className = 'diagram mermaid';
+          div.textContent = code.textContent ?? '';
+          code.parentElement?.replaceWith(div);
+          return div;
+        });
+        import('mermaid').then(({ default: mermaid }) => {
+          mermaid.initialize({
+            startOnLoad: false,
+            theme: 'base',
+            themeVariables: {
+              fontFamily: 'Schibsted Grotesk Variable, system-ui, sans-serif',
+              fontSize: '15px',
+              primaryColor: '#e6f0ed',
+              primaryBorderColor: '#2c7a6b',
+              primaryTextColor: '#15233f',
+              lineColor: '#4a5872',
+              secondaryColor: '#f6f7f5',
+              tertiaryColor: '#ffffff',
+            },
+          });
+          mermaid.run({ nodes });
+        });
+      }
+    </script>
+  </body>
+</html>
+
+<style>
+  .skip:focus {
+    position: fixed;
+    top: 0.5rem;
+    left: 0.5rem;
+    width: auto;
+    height: auto;
+    clip: auto;
+    padding: 0.5rem 1rem;
+    background: var(--marker);
+    color: var(--ink);
+    z-index: 10;
+  }
+  .site-header {
+    border-bottom: 1px solid var(--rule);
+    background: var(--ground);
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    flex-wrap: wrap;
+    padding-block: 1.1rem;
+  }
+  .wordmark {
+    font-family: var(--sans);
+    text-decoration: none;
+    color: var(--ink);
+    display: flex;
+    align-items: baseline;
+    gap: 0.4em;
+  }
+  .wm-name {
+    font-weight: 750;
+    font-size: 1.35rem;
+    letter-spacing: -0.03em;
+  }
+  .wm-sub {
+    font-weight: 450;
+    color: var(--ink-soft);
+  }
+  nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+  }
+  nav a {
+    font-family: var(--sans);
+    font-weight: 500;
+    font-size: 0.98rem;
+    color: var(--ink);
+    text-decoration: none;
+    padding-block: 0.3em;
+    border-bottom: 2px solid transparent;
+  }
+  nav a:hover {
+    border-bottom-color: var(--tangle);
+  }
+  nav a[aria-current='page'] {
+    border-bottom-color: var(--clarity);
+  }
+  .site-footer {
+    background: var(--ink);
+    color: #d7deea;
+    margin-top: clamp(3rem, 8vw, 6rem);
+    font-family: var(--sans);
+    font-size: var(--step--1);
+  }
+  .site-footer a {
+    color: #fff;
+  }
+  .foot {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    gap: 1.5rem 3rem;
+    padding-block: 3rem;
+  }
+  .foot p {
+    margin: 0 0 0.35em;
+  }
+  .foot-name {
+    font-weight: 700;
+    color: #fff;
+    font-size: 1rem;
+  }
+  .foot-legal {
+    color: #a9b4c7;
+  }
+</style>

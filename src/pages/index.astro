@@ -1,0 +1,156 @@
+---
+import Base from '../layouts/Base.astro';
+import ClarityLines from '../components/ClarityLines.astro';
+import CaseStudyList from '../components/CaseStudyList.astro';
+import Testimonial from '../components/Testimonial.astro';
+import { site } from '../site.config';
+import { getServices, getCaseStudies, getTestimonials } from '../lib/content';
+
+const services = await getServices();
+const featuredCases = (await getCaseStudies()).filter((c) => c.data.featured).slice(0, 3);
+const quote = (await getTestimonials()).find((t) => t.data.featured);
+---
+
+<Base>
+  <section class="hero">
+    <div class="wrap">
+      <h1>{site.tagline}</h1>
+      <p class="lede">
+        I help government teams and small businesses untangle complicated services, processes and admin, then design
+        and build what makes them simple.
+      </p>
+      <p class="actions">
+        <a class="button" href="/contact/">Get in touch</a>
+        <a href="/case-studies/">See my work</a>
+      </p>
+    </div>
+    <div class="lines">
+      <ClarityLines />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <h2>What I do</h2>
+      <dl class="services">
+        {
+          services.map((s) => (
+            <div>
+              <dt>{s.data.title}</dt>
+              <dd>{s.data.summary}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+    <div class="wrap">
+      <p class="more"><a href="/services/">More about my services</a></p>
+    </div>
+  </section>
+
+  {
+    featuredCases.length > 0 && (
+      <section class="section">
+        <div class="wrap">
+          <h2>Recent work</h2>
+          <CaseStudyList items={featuredCases} />
+        </div>
+      </section>
+    )
+  }
+
+  {
+    quote && (
+      <section class="section">
+        <div class="wrap">
+          <Testimonial entry={quote} size="large" />
+        </div>
+      </section>
+    )
+  }
+
+  <section class="section">
+    <div class="wrap cta">
+      <h2>Got something complicated?</h2>
+      <p>Tell me about it. I'll reply within two working days.</p>
+      <a class="button" href="/contact/">Get in touch</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    padding-top: clamp(3.5rem, 10vw, 7.5rem);
+    padding-bottom: clamp(2.5rem, 6vw, 4rem);
+    overflow: hidden;
+  }
+  .hero h1 {
+    max-width: 11em;
+    margin-bottom: 0.4em;
+  }
+  .actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem 1.75rem;
+    margin-top: 2rem;
+    font-family: var(--sans);
+    font-weight: 600;
+  }
+  .lines {
+    margin-top: clamp(2.5rem, 6vw, 4.5rem);
+    padding-inline: clamp(0rem, 2vw, 2rem);
+    max-width: 90rem;
+    margin-inline: auto;
+  }
+  .split {
+    display: grid;
+    gap: 1.5rem 4rem;
+  }
+  @media (min-width: 56rem) {
+    .split {
+      grid-template-columns: 16rem 1fr;
+    }
+  }
+  .services {
+    margin: 0;
+  }
+  .services > div {
+    display: grid;
+    gap: 0.25rem 2rem;
+    padding-block: 1.1rem;
+    border-top: 1px solid var(--rule);
+  }
+  .services > div:first-child {
+    border-top: 0;
+    padding-top: 0.35rem;
+  }
+  @media (min-width: 40rem) {
+    .services > div {
+      grid-template-columns: 15rem 1fr;
+    }
+  }
+  dt {
+    font-family: var(--sans);
+    font-weight: 650;
+    font-size: 1.1rem;
+    line-height: 1.35;
+  }
+  dd {
+    margin: 0;
+    color: var(--ink-soft);
+  }
+  .more {
+    margin: 1.5rem 0 0;
+    font-family: var(--sans);
+    font-weight: 600;
+  }
+  @media (min-width: 56rem) {
+    .more {
+      padding-left: 20rem;
+    }
+  }
+  .cta p {
+    color: var(--ink-soft);
+  }
+</style>

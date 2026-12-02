@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import Testimonial from '../components/Testimonial.astro';
+import { getTestimonials } from '../lib/content';
+
+const items = await getTestimonials();
+---
+
+<Base title="Testimonials" description="What clients say about working with Ellis May Consulting.">
+  <div class="wrap page-head">
+    <h1>Testimonials</h1>
+    <p class="lede">What people I've worked with say.</p>
+  </div>
+  <div class="wrap">
+    {
+      items.length ? (
+        <div class="list">
+          {items.map((t) => (
+            <Testimonial entry={t} />
+          ))}
+        </div>
+      ) : (
+        <p>
+          Testimonials are on their way. If you'd like a reference, <a href="/contact/">get in touch</a>.
+        </p>
+      )
+    }
+  </div>
+</Base>
+
+<style>
+  .list {
+    display: grid;
+    gap: 3.5rem;
+    max-width: 48rem;
+  }
+</style>

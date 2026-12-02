@@ -1,0 +1,82 @@
+---
+import { Image } from 'astro:assets';
+import { render, type CollectionEntry } from 'astro:content';
+
+interface Props {
+  entry: CollectionEntry<'testimonials'>;
+  size?: 'large' | 'normal';
+}
+const { entry, size = 'normal' } = Astro.props;
+const { Content } = await render(entry);
+const { name, role, organisation, photo, placeholder } = entry.data;
+const byline = [role, organisation].filter(Boolean).join(', ');
+---
+
+<figure class:list={['testimonial', size, { placeholder }]}>
+  {placeholder && <p class="ph-flag">Placeholder: replace with a real quote. Hidden on the live site.</p>}
+  <blockquote><Content /></blockquote>
+  <figcaption>
+    {photo && <Image src={photo} alt="" width={96} height={96} class="avatar" />}
+    <span>
+      <strong>{name}</strong>
+      {byline && <span class="byline">{byline}</span>}
+    </span>
+  </figcaption>
+</figure>
+
+<style>
+  .testimonial {
+    margin: 0;
+    padding-left: 1.5rem;
+    border-left: 3px solid var(--clarity);
+  }
+  blockquote {
+    margin: 0 0 1.25rem;
+    font-size: var(--step-1);
+    line-height: 1.5;
+    font-style: italic;
+  }
+  .large blockquote {
+    font-size: var(--step-2);
+    line-height: 1.4;
+    max-width: 30em;
+  }
+  blockquote :global(p:last-child) {
+    margin-bottom: 0;
+  }
+  figcaption {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    font-family: var(--sans);
+    font-size: var(--step--1);
+  }
+  figcaption strong {
+    display: block;
+    font-size: 1rem;
+  }
+  .byline {
+    color: var(--ink-soft);
+  }
+  .avatar {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+  .placeholder {
+    border-left-style: dashed;
+    border-left-color: var(--tangle);
+    opacity: 0.85;
+  }
+  .ph-flag {
+    display: inline-block;
+    font-family: var(--sans);
+    font-size: 0.8rem;
+    background: var(--marker);
+    color: var(--ink);
+    padding: 0.15em 0.6em;
+    border-radius: 3px;
+    margin-bottom: 0.9rem;
+  }
+</style>

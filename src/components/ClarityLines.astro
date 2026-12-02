@@ -1,0 +1,70 @@
+---
+// Tangled lines on the left that resolve into clean parallel lanes on the right.
+// Paths are generated at build time from a fixed seed, so the drawing is the same every time.
+const W = 1200;
+const H = 300;
+const LINES = 7;
+
+let seed = 20260502;
+const rand = () => {
+  seed = (seed * 1664525 + 1013904223) % 4294967296;
+  return seed / 4294967296;
+};
+
+// Catmull-Rom spline through points, converted to cubic Béziers
+function smooth(points: [number, number][]) {
+  let d = `M${points[0][0]},${points[0][1].toFixed(1)}`;
+  for (let i = 0; i < points.length - 1; i++) {
+    const p0 = points[i - 1] ?? points[i];
+    const p1 = points[i];
+    const p2 = points[i + 1];
+    const p3 = points[i + 2] ?? p2;
+    const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
+    const c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+    d += ` C${c1[0].toFixed(1)},${c1[1].toFixed(1)} ${c2[0].toFixed(1)},${c2[1].toFixed(1)} ${p2[0]},${p2[1].toFixed(1)}`;
+  }
+  return d;
+}
+
+const laneTop = 60;
+const laneGap = (H - laneTop * 2) / (LINES - 1);
+const paths = Array.from({ length: LINES }, (_, i) => {
+  const lane = laneTop + i * laneGap;
+  const tangle: [number, number][] = [0, 80, 165, 250, 335, 420, 505].map((x) => [x, 15 + rand() * (H - 30)]);
+  return smooth([...tangle, [640, lane], [760, lane], [960, lane], [W, lane]]);
+});
+---
+
+<svg class="clarity" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Tangled lines that straighten into clear, parallel lanes">
+  <defs>
+    <linearGradient id="clarity-grad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2={W} y2="0">
+      <stop offset="0.38" stop-color="var(--tangle)" />
+      <stop offset="0.62" stop-color="var(--clarity)" />
+    </linearGradient>
+  </defs>
+  {
+    paths.map((d, i) => (
+      <path d={d} pathLength="1" style={`--i:${i}`} fill="none" stroke="url(#clarity-grad)" stroke-width="2.25" stroke-linecap="round" />
+    ))
+  }
+</svg>
+
+<style>
+  .clarity {
+    width: 100%;
+    height: auto;
+    display: block;
+    overflow: visible;
+  }
+  path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+    animation: draw 1.8s cubic-bezier(0.55, 0, 0.25, 1) both;
+    animation-delay: calc(var(--i) * 90ms + 150ms);
+  }
+  @keyframes draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+  }
+</style>

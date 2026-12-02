@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../site.config';
+const controller = site.legalName || site.fullName;
+---
+
+<Base title="Privacy notice">
+  <div class="wrap page-head">
+    <h1>Privacy notice</h1>
+    <p class="lede">How {site.fullName} handles your information.</p>
+  </div>
+  <div class="wrap">
+    <div class="prose">
+      <h2>What I collect</h2>
+      <p>
+        When you use the contact form, I receive your name, email address, organisation (if you give it) and your
+        message. {controller} is responsible for this information.
+      </p>
+      <h2>Why I collect it</h2>
+      <p>
+        I use it only to reply to your enquiry and, if we work together, to keep a record of our conversation. I
+        don't add you to mailing lists or share your details with anyone for marketing.
+      </p>
+      <h2>Where it's stored</h2>
+      <p>
+        Form messages are processed by Netlify, which hosts this website, and delivered to my business email. I keep
+        enquiries for up to two years unless we start working together.
+      </p>
+      <h2>Cookies</h2>
+      <p>This website doesn't use cookies or tracking.</p>
+      <h2>Your rights</h2>
+      <p>
+        You can ask to see, correct or delete the information I hold about you by emailing
+        <a href={`mailto:${site.email}`}>{site.email}</a>. If you're unhappy with how I've handled it, you can
+        complain to the <a href="https://ico.org.uk/make-a-complaint/">Information Commissioner's Office</a>.
+      </p>
+    </div>
+  </div>
+</Base>

@@ -1,0 +1,55 @@
+---
+import Base from '../layouts/Base.astro';
+import { render } from 'astro:content';
+import { getServices } from '../lib/content';
+
+const services = await Promise.all(
+  (await getServices()).map(async (s) => ({ ...s, Content: (await render(s)).Content })),
+);
+---
+
+<Base title="Services" description="Service design, user research, requirements and API specifications, workflow automation and websites.">
+  <div class="wrap page-head">
+    <h1>Services</h1>
+    <p class="lede">Help with complicated services, from understanding the problem to specifying and building the fix.</p>
+  </div>
+  <div class="wrap">
+    {
+      services.map(({ id, data, Content }) => (
+        <section class="service" id={id}>
+          <h2>{data.title}</h2>
+          <div class="prose">
+            <p class="summary">{data.summary}</p>
+            <Content />
+          </div>
+        </section>
+      ))
+    }
+    <p class="next"><a class="button" href="/contact/">Talk to me about your project</a></p>
+  </div>
+</Base>
+
+<style>
+  .service {
+    display: grid;
+    gap: 0.5rem 4rem;
+    padding-block: 2.25rem;
+    border-top: 1px solid var(--rule);
+  }
+  @media (min-width: 56rem) {
+    .service {
+      grid-template-columns: 20rem 1fr;
+    }
+  }
+  .service h2 {
+    font-size: var(--step-2);
+  }
+  .summary {
+    font-size: var(--step-1);
+    line-height: 1.5;
+  }
+  .next {
+    border-top: 1px solid var(--rule);
+    padding-top: 2.5rem;
+  }
+</style>

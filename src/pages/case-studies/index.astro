@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import CaseStudyList from '../../components/CaseStudyList.astro';
+import { getCaseStudies } from '../../lib/content';
+
+const items = await getCaseStudies();
+---
+
+<Base title="Case studies" description="Examples of service design, research, specification and automation work.">
+  <div class="wrap page-head">
+    <h1>Case studies</h1>
+    <p class="lede">Examples of complicated things made clearer.</p>
+  </div>
+  <div class="wrap">
+    {
+      items.length ? (
+        <CaseStudyList items={items} />
+      ) : (
+        <p>
+          Case studies are on their way. In the meantime, <a href="/contact/">ask me about my recent work</a>.
+        </p>
+      )
+    }
+  </div>
+</Base>
