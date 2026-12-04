@@ -28,6 +28,7 @@ const legal = [
     <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href="/fonts/EllisMayDisplay-Bold.woff2" as="font" type="font/woff2" crossorigin />
     <meta name="theme-color" content="#13254a" />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
@@ -40,7 +41,7 @@ const legal = [
     <header class="site-header">
       <div class="wrap bar">
         <a class="wordmark" href="/">
-          <img src="/brand/ellismay-mark-light.svg" alt={`${site.fullName}, home`} width="48" height="48" />
+          <img id="siteLogo" src="/brand/ellismay-mark-light.svg" alt={`${site.fullName}, home`} width="48" height="48" />
         </a>
         <nav aria-label="Main">
           <ul>
@@ -126,7 +127,11 @@ const legal = [
     color: #fff;
     z-index: 10;
   }
+  /* Sticky on every page, so the logo stays in view (the home page C docks onto it) */
   .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
     border-bottom: 1px solid var(--stone);
     background: var(--surface);
   }

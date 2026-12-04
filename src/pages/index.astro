@@ -1,13 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
 import ClarityLines from '../components/ClarityLines.astro';
-import { site } from '../site.config';
+import ClarityHeadline from '../components/ClarityHeadline.astro';
 ---
 
 <Base>
   <section class="hero">
     <div class="wrap">
-      <h1>{site.tagline}</h1>
+      <ClarityHeadline />
       <p class="coming-soon">Coming soon</p>
       <p class="actions">
         <a class="button" href="/contact/">Get in touch</a>
@@ -29,10 +29,6 @@ import { site } from '../site.config';
   .hero .wrap {
     position: relative;
     z-index: 1;
-  }
-  .hero h1 {
-    max-width: 11em;
-    margin-bottom: 0.6em;
   }
   .actions {
     margin-top: 2rem;
