@@ -82,6 +82,92 @@ const legal = [
     </footer>
 
     <script>
+      // Section nav. On the home page there are no visible section headings: the nav does the job.
+      // Wider screens: as a section scrolls into view, its word in the nav grows (to twice
+      // its normal size), easing the other words aside, and shrinks as it leaves. It follows the scroll exactly, so
+      // it's smooth. Nav clicks scroll smoothly too, so the same growing happens on the way.
+      // Phones: the nav shows one word at a time. The words sit in a column behind a one-word
+      // window, and the column moves with the scroll, so the next section's word pushes the last
+      // one up (or back down when scrolling up).
+      const header = document.querySelector<HTMLElement>('.site-header');
+      const list = document.querySelector<HTMLElement>('nav ul');
+      const links = [...document.querySelectorAll<HTMLAnchorElement>('nav a[href^="/#"]')];
+      const items = links
+        .map((a) => ({ a, section: document.getElementById(a.hash.slice(1)) }))
+        .filter((i): i is { a: HTMLAnchorElement; section: HTMLElement } => !!i.section);
+
+      if (header && list && items.length) {
+        document.documentElement.classList.add('section-nav');
+        const clamp = (n: number) => Math.max(0, Math.min(1, n));
+
+        // How big a word may grow: twice the normal 1rem, or less
+        // if the biggest word wouldn't fit between the logo and the edge at that size
+        const nav = list.parentElement as HTMLElement;
+        const logo = document.querySelector<HTMLElement>('.wordmark');
+        const fit = () => {
+          const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+          const normal = rem;
+          const full = 2; // in rem
+          const bar = nav.parentElement as HTMLElement;
+          const barStyle = getComputedStyle(bar);
+          const room =
+            bar.clientWidth -
+            parseFloat(barStyle.paddingLeft) -
+            parseFloat(barStyle.paddingRight) -
+            (logo?.offsetWidth ?? 0) -
+            3 * rem; // keep a clear space after the logo (the row's own gap is 2rem)
+          // Width of each word at normal size (width goes up in step with font size)
+          const widths = links.map((a) => (a.getBoundingClientRect().width * normal) / parseFloat(getComputedStyle(a).fontSize));
+          const gaps = parseFloat(getComputedStyle(list).columnGap) * (links.length - 1);
+          const spare = room - gaps - widths.reduce((t, w) => t + w, 0);
+          const scale = Math.max(1, Math.min(full, 1 + spare / Math.max(...widths)));
+          list.style.setProperty('--max-scale', scale.toFixed(3));
+        };
+
+        let queued = false;
+        const update = () => {
+          queued = false;
+          // A reading line just below the header (where a section lands when its nav word is
+          // clicked, see scroll-padding-top in global.css). Where two sections meet on the line
+          // each word is half grown; a word is full size once the line is `fade / 2` pixels
+          // inside its section, and back to normal when it's that far outside.
+          const line = header.offsetHeight + 80;
+          const fade = 150;
+          let best: HTMLAnchorElement | null = null;
+          let bestAmount = 0.5;
+          let pos = -1; // phones: which word shows (-1 is a blank slot above the first, for the hero)
+          for (const { a, section } of items) {
+            const r = section.getBoundingClientRect();
+            const amount = clamp(0.5 + Math.min(line - r.top, r.bottom - line) / fade);
+            a.style.setProperty('--grow', amount.toFixed(3));
+            pos += clamp(0.5 + (line - r.top) / fade); // counts section tops passed, smoothly
+            if (amount >= bestAmount) {
+              bestAmount = amount;
+              best = a;
+            }
+          }
+          list.style.setProperty('--pos', pos.toFixed(3));
+          for (const { a } of items) {
+            if (a === best) a.setAttribute('aria-current', 'location');
+            else a.removeAttribute('aria-current');
+          }
+        };
+        const queue = () => {
+          if (!queued) {
+            queued = true;
+            requestAnimationFrame(update);
+          }
+        };
+        window.addEventListener('scroll', queue, { passive: true });
+        window.addEventListener('resize', () => {
+          fit();
+          queue();
+        });
+        fit();
+        document.fonts.ready.then(fit);
+        update();
+      }
+
       // Draw any Mermaid diagrams on the page. The library only loads when a diagram exists.
       const blocks = document.querySelectorAll('pre > code.language-mermaid');
       if (blocks.length) {
@@ -160,10 +246,42 @@ const legal = [
     flex-wrap: wrap;
     gap: 0.25rem 1.5rem;
   }
+  /* Home page: the word for the section in view grows (--grow goes 0 to 1 as you scroll, see the
+     script below) to twice the normal 1rem. Narrower
+     screens get --max-scale from the script, as big as fits. The word takes up real space, so
+     it eases its neighbours aside.
+     All the words sit on one line, the bottom of the logo: the row is the logo's height (3rem)
+     and lines its words up at the bottom. With line-height 1, Ellis May Display's baseline is
+     0.18em above the bottom of each word's box, so the negative margin puts it on the bottom.
+     The row's height never changes, so the header doesn't either. */
+  :global(html.section-nav) .bar {
+    flex-wrap: nowrap;
+  }
+  :global(html.section-nav) nav ul {
+    flex-wrap: nowrap;
+    align-items: flex-end;
+    height: 3rem;
+  }
+  :global(html.section-nav) nav li {
+    display: flex; /* hug the word, with no extra line space under it */
+  }
+  :global(html.section-nav) nav a {
+    font-size: calc(1rem * (1 + (var(--max-scale, 2) - 1) * var(--grow, 0)));
+    line-height: 1;
+    padding: 0;
+    border: 0;
+    margin-bottom: -0.18em;
+  }
+  /* Nav words are lowercase in Ellis May Display, like the headline (the font has only a few
+     capitals, so lowercase keeps every letter in it) */
   nav a {
-    font-family: var(--sans);
-    font-weight: 500;
-    font-size: 0.98rem;
+    display: inline-block;
+    font-family: var(--display);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    text-transform: lowercase;
+    font-size: 1rem;
+    white-space: nowrap;
     color: var(--navy);
     text-decoration: none;
     padding-block: 0.3em;
@@ -172,8 +290,42 @@ const legal = [
   nav a:hover {
     border-bottom-color: var(--stone);
   }
+  /* Other pages: a blue underline marks where you are. The home page uses size instead. */
   nav a[aria-current='page'] {
     border-bottom-color: var(--blue);
+  }
+  /* Phones, home page: one word at a time in a window the height of one word. The column of
+     words moves up by --pos words (set by the script below as you scroll). */
+  @media (max-width: 48rem) {
+    :global(html.section-nav) .bar {
+      flex-wrap: nowrap;
+    }
+    :global(html.section-nav) nav {
+      height: 2.6rem;
+      overflow: clip;
+    }
+    :global(html.section-nav) nav ul {
+      flex-direction: column;
+      flex-wrap: nowrap;
+      align-items: flex-end;
+      gap: 0;
+      height: auto;
+      transform: translateY(calc(-2.6rem * var(--pos, -1)));
+    }
+    :global(html.section-nav) nav li {
+      height: 2.6rem;
+      display: flex;
+      align-items: center;
+    }
+    :global(html.section-nav) nav a {
+      font-size: 1.75rem;
+      line-height: normal;
+      margin: 0;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      padding: 0;
+      border: 0;
+    }
   }
   .site-footer {
     background: var(--navy);

@@ -1,7 +1,7 @@
 @import '@fontsource-variable/inter';
 @import '@fontsource-variable/inter/wght-italic.css';
 
-/* Ellis May Display: the brand display face, built from the logo ring. Home page headline only for now
+/* Ellis May Display: the brand display face, built from the logo ring. Home page headline and the nav
    (it has lowercase a–z, the capitals C, T, E and M, and basic punctuation). */
 @font-face {
   font-family: 'Ellis May Display';
@@ -48,6 +48,12 @@ html {
   -webkit-text-size-adjust: 100%;
   /* the header is sticky, so keep jump-link targets clear of it */
   scroll-padding-top: 6rem;
+}
+/* Nav clicks glide to the section, so the nav word grows on the way (see Base.astro) */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 body {
