@@ -29,21 +29,20 @@ const services = await getServices();
     </div>
   </section>
 
-  <section id="services" class="section" aria-labelledby="services-title">
-    <div class="wrap">
-      <h2 id="services-title">Services</h2>
-      <ol class="tiles">
-        {
-          services.map((s, i) => (
-            <li class="tile">
-              <span class="num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-              <h3>{s.data.title}</h3>
-              <p>{s.data.summary}</p>
-            </li>
-          ))
-        }
-      </ol>
-    </div>
+  <section id="services" class="services" aria-labelledby="services-title">
+    <ul class="tiles">
+      <li class="tile tile-head">
+        <h2 id="services-title">Services<span class="dot" aria-hidden="true">.</span></h2>
+      </li>
+      {
+        services.map((s) => (
+          <li class="tile">
+            <h3>{s.data.title}</h3>
+            <p>{s.data.summary}</p>
+          </li>
+        ))
+      }
+    </ul>
   </section>
 
   <section id="case-studies" class="section" aria-labelledby="case-studies-title">
@@ -91,10 +90,19 @@ const services = await getServices();
 </Base>
 
 <style>
+  /* Bold, full-screen hero (the header is about 5.75rem tall on desktop) */
   .hero {
-    padding-top: clamp(3.5rem, 10vw, 7.5rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: clamp(3.5rem, 8vw, 6rem);
     padding-bottom: clamp(2.5rem, 6vw, 4rem);
     overflow: hidden;
+  }
+  @media (min-width: 48rem) {
+    .hero {
+      min-height: calc(100svh - 5.75rem);
+    }
   }
   /* Keep the text above the lines, which are pulled up underneath it */
   .hero .wrap {
@@ -105,6 +113,7 @@ const services = await getServices();
     margin-top: 2rem;
   }
   .lines {
+    width: 100%;
     margin-top: clamp(-7rem, -8vw, -3rem);
     padding-inline: clamp(0rem, 2vw, 2rem);
     max-width: 90rem;
@@ -119,37 +128,79 @@ const services = await getServices();
     font-size: clamp(2rem, 4.5vw, 3.25rem);
   }
 
-  /* Services tiles */
+  /* Services: full-width tiles in a chequerboard of white and paper */
+  .services {
+    border-top: 1px solid var(--stone);
+  }
   .tiles {
     list-style: none;
-    margin: 2rem 0 0;
+    margin: 0;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
-    gap: 1rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .tile {
-    background: var(--surface);
-    border: 1px solid var(--stone);
-    border-top: 3px solid var(--navy);
-    border-radius: 6px;
-    padding: 1.5rem 1.5rem 1.75rem;
+    padding: clamp(2.5rem, 5vw, 4.5rem) clamp(1.5rem, 6vw, 6rem);
+    background: var(--paper);
   }
-  .num {
-    display: block;
-    font-weight: 600;
-    font-size: var(--step--1);
-    letter-spacing: 0.06em;
-    color: var(--grey);
-    margin-bottom: 0.75rem;
+  .tile:nth-child(even) {
+    background: var(--surface);
+  }
+  .tile-head {
+    display: flex;
+    align-items: center;
+  }
+  .tile-head h2 {
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    margin: 0;
+  }
+  .dot {
+    color: var(--blue);
   }
   .tile h3 {
-    font-size: var(--step-1);
-    margin-bottom: 0.5rem;
+    font-size: clamp(1.4rem, 2vw, 1.75rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    margin: 0 0 1.1rem;
+  }
+  /* Short blue rule under each title */
+  .tile h3::after {
+    content: '';
+    display: block;
+    width: 3rem;
+    height: 3px;
+    background: var(--blue);
+    margin-top: 1rem;
   }
   .tile p {
     margin: 0;
-    color: var(--ink);
+    max-width: 30em;
+  }
+  @media (max-width: 60rem) {
+    .tiles {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    /* keep the chequerboard with two columns */
+    .tile:nth-child(even) {
+      background: var(--paper);
+    }
+    .tile:nth-child(4n + 2),
+    .tile:nth-child(4n + 3) {
+      background: var(--surface);
+    }
+  }
+  @media (max-width: 38rem) {
+    .tiles {
+      grid-template-columns: 1fr;
+    }
+    .tile:nth-child(n) {
+      background: var(--paper);
+    }
+    .tile {
+      border-top: 1px solid var(--stone);
+    }
   }
 
   /* Contact */
