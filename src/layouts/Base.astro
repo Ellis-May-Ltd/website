@@ -83,8 +83,8 @@ const legal = [
 
     <script>
       // Section nav. On the home page there are no visible section headings: the nav does the job.
-      // Wider screens: as a section scrolls into view, its word in the nav grows (up to 1.75 times),
-      // easing the other words aside, and shrinks as it leaves. It follows the scroll exactly, so
+      // Wider screens: as a section scrolls into view, its word in the nav grows (until it's as tall
+      // as the logo), easing the other words aside, and shrinks as it leaves. It follows the scroll exactly, so
       // it's smooth. Nav clicks scroll smoothly too, so the same growing happens on the way.
       // Phones: the nav shows one word at a time. The words sit in a column behind a one-word
       // window, and the column moves with the scroll, so the next section's word pushes the last
@@ -99,6 +99,29 @@ const legal = [
       if (header && list && items.length) {
         document.documentElement.classList.add('section-nav');
         const clamp = (n: number) => Math.max(0, Math.min(1, n));
+
+        // How big a word may grow: as tall as the logo (4.08 times the normal 0.98rem), or less
+        // if the biggest word wouldn't fit between the logo and the edge at that size
+        const nav = list.parentElement as HTMLElement;
+        const logo = document.querySelector<HTMLElement>('.wordmark');
+        const fit = () => {
+          const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+          const normal = 0.98 * rem;
+          const bar = nav.parentElement as HTMLElement;
+          const barStyle = getComputedStyle(bar);
+          const room =
+            bar.clientWidth -
+            parseFloat(barStyle.paddingLeft) -
+            parseFloat(barStyle.paddingRight) -
+            (logo?.offsetWidth ?? 0) -
+            3 * rem; // keep a clear space after the logo (the row's own gap is 2rem)
+          // Width of each word at normal size (width goes up in step with font size)
+          const widths = links.map((a) => (a.getBoundingClientRect().width * normal) / parseFloat(getComputedStyle(a).fontSize));
+          const gaps = parseFloat(getComputedStyle(list).columnGap) * (links.length - 1);
+          const spare = room - gaps - widths.reduce((t, w) => t + w, 0);
+          const scale = Math.max(1, Math.min(4.08, 1 + spare / Math.max(...widths)));
+          list.style.setProperty('--max-scale', scale.toFixed(3));
+        };
 
         let queued = false;
         const update = () => {
@@ -135,7 +158,12 @@ const legal = [
           }
         };
         window.addEventListener('scroll', queue, { passive: true });
-        window.addEventListener('resize', queue);
+        window.addEventListener('resize', () => {
+          fit();
+          queue();
+        });
+        fit();
+        document.fonts.ready.then(fit);
         update();
       }
 
@@ -217,19 +245,37 @@ const legal = [
     flex-wrap: wrap;
     gap: 0.25rem 1.5rem;
   }
-  /* Home page: the word for the section in view grows to 1.75 times (--grow goes 0 to 1 as you
-     scroll, see the script below). It takes up real space, so it eases its neighbours aside.
-     The row is a fixed height and doesn't wrap, so the header never changes size as words grow. */
+  /* Home page: the word for the section in view grows (--grow goes 0 to 1 as you scroll, see the
+     script below) until its capitals are as tall as the logo: 4rem, where Inter's capitals are
+     0.734em, or 47px, the height of the logo's ring. Narrower screens get --max-scale from the
+     script, as big as fits. The word takes up real space, so it eases its neighbours aside.
+     All the words sit on one line, the bottom of the logo: the row is the logo's height (3rem)
+     and lines its words up at the bottom. With line-height 1, Inter's baseline is 0.136em above
+     the bottom of each word's box, so the negative margin puts the baseline on the bottom.
+     The row's height never changes, so the header doesn't either. */
+  :global(html.section-nav) .bar {
+    flex-wrap: nowrap;
+  }
   :global(html.section-nav) nav ul {
     flex-wrap: nowrap;
-    align-items: center;
+    align-items: flex-end;
     height: 3rem;
+  }
+  :global(html.section-nav) nav li {
+    display: flex; /* hug the word, with no extra line space under it */
+  }
+  :global(html.section-nav) nav a {
+    font-size: calc(0.98rem * (1 + (var(--max-scale, 4.08) - 1) * var(--grow, 0)));
+    line-height: 1;
+    padding: 0;
+    border: 0;
+    margin-bottom: -0.136em;
   }
   nav a {
     display: inline-block;
     font-family: var(--sans);
     font-weight: 500;
-    font-size: calc(0.98rem * (1 + 0.75 * var(--grow, 0)));
+    font-size: 0.98rem;
     white-space: nowrap;
     color: var(--navy);
     text-decoration: none;
@@ -238,10 +284,6 @@ const legal = [
   }
   nav a:hover {
     border-bottom-color: var(--stone);
-  }
-  /* Home page: no underlines at all, the size change does the job */
-  :global(html.section-nav) nav a {
-    border-bottom-color: transparent;
   }
   /* Other pages: a blue underline marks where you are. The home page uses size instead. */
   nav a[aria-current='page'] {
@@ -272,6 +314,8 @@ const legal = [
     }
     :global(html.section-nav) nav a {
       font-size: 1.6rem;
+      line-height: normal;
+      margin: 0;
       font-weight: 700;
       letter-spacing: -0.03em;
       padding: 0;

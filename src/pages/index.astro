@@ -24,7 +24,7 @@ const services = await getServices();
     </div>
   </section>
 
-  <section id="about" class="section" aria-labelledby="about-title">
+  <section id="about" class="section placeholder" aria-labelledby="about-title">
     <div class="wrap">
       <h2 id="about-title" class="visually-hidden">About me</h2>
       <p class="coming-soon">About me coming soon</p>
@@ -45,14 +45,14 @@ const services = await getServices();
     </ul>
   </section>
 
-  <section id="case-studies" class="section" aria-labelledby="case-studies-title">
+  <section id="case-studies" class="section placeholder" aria-labelledby="case-studies-title">
     <div class="wrap">
       <h2 id="case-studies-title" class="visually-hidden">Case studies</h2>
       <p class="coming-soon">Case studies coming soon</p>
     </div>
   </section>
 
-  <section id="testimonials" class="section" aria-labelledby="testimonials-title">
+  <section id="testimonials" class="section placeholder" aria-labelledby="testimonials-title">
     <div class="wrap">
       <h2 id="testimonials-title" class="visually-hidden">Testimonials</h2>
       <p class="coming-soon">Testimonials coming soon</p>
@@ -129,6 +129,22 @@ const services = await getServices();
   /* Sections */
   .section {
     border-top: 1px solid var(--stone);
+  }
+
+  /* "Coming soon" sections are a fixed height, about the height of Services on a laptop, so
+     scrolling through them (and the nav growing and shrinking) feels even. Shorter on phones. */
+  .placeholder {
+    display: flex;
+    align-items: center;
+    min-height: 60rem;
+  }
+  .placeholder .wrap {
+    width: 100%;
+  }
+  @media (max-width: 48rem) {
+    .placeholder {
+      min-height: 70svh;
+    }
   }
 
   /* Services: full-width tiles in a chequerboard of white and paper, two across */
