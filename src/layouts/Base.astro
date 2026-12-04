@@ -83,8 +83,8 @@ const legal = [
 
     <script>
       // Section nav. On the home page there are no visible section headings: the nav does the job.
-      // Wider screens: as a section scrolls into view, its word in the nav grows (until it's as tall
-      // as the logo), easing the other words aside, and shrinks as it leaves. It follows the scroll exactly, so
+      // Wider screens: as a section scrolls into view, its word in the nav grows (to the size of
+      // "clarity." in the headline), easing the other words aside, and shrinks as it leaves. It follows the scroll exactly, so
       // it's smooth. Nav clicks scroll smoothly too, so the same growing happens on the way.
       // Phones: the nav shows one word at a time. The words sit in a column behind a one-word
       // window, and the column moves with the scroll, so the next section's word pushes the last
@@ -100,13 +100,15 @@ const legal = [
         document.documentElement.classList.add('section-nav');
         const clamp = (n: number) => Math.max(0, Math.min(1, n));
 
-        // How big a word may grow: as tall as the logo (4.08 times the normal 0.98rem), or less
+        // How big a word may grow: the size of "clarity." (main letters as tall as the logo, see
+        // ClarityHeadline.astro), which is 5.03 times the normal 1rem, or less
         // if the biggest word wouldn't fit between the logo and the edge at that size
         const nav = list.parentElement as HTMLElement;
         const logo = document.querySelector<HTMLElement>('.wordmark');
         const fit = () => {
           const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
-          const normal = 0.98 * rem;
+          const normal = rem;
+          const full = (3 * 96) / 196 / 0.292; // the clarity size in rem
           const bar = nav.parentElement as HTMLElement;
           const barStyle = getComputedStyle(bar);
           const room =
@@ -119,7 +121,7 @@ const legal = [
           const widths = links.map((a) => (a.getBoundingClientRect().width * normal) / parseFloat(getComputedStyle(a).fontSize));
           const gaps = parseFloat(getComputedStyle(list).columnGap) * (links.length - 1);
           const spare = room - gaps - widths.reduce((t, w) => t + w, 0);
-          const scale = Math.max(1, Math.min(4.08, 1 + spare / Math.max(...widths)));
+          const scale = Math.max(1, Math.min(full, 1 + spare / Math.max(...widths)));
           list.style.setProperty('--max-scale', scale.toFixed(3));
         };
 
@@ -246,12 +248,13 @@ const legal = [
     gap: 0.25rem 1.5rem;
   }
   /* Home page: the word for the section in view grows (--grow goes 0 to 1 as you scroll, see the
-     script below) until its capitals are as tall as the logo: 4rem, where Inter's capitals are
-     0.734em, or 47px, the height of the logo's ring. Narrower screens get --max-scale from the
-     script, as big as fits. The word takes up real space, so it eases its neighbours aside.
+     script below) to the size of "clarity." in the headline, where the c is exactly the logo
+     ring, so its main letters are as tall as the logo: 5.03 times the normal 1rem. Narrower
+     screens get --max-scale from the script, as big as fits. The word takes up real space, so
+     it eases its neighbours aside.
      All the words sit on one line, the bottom of the logo: the row is the logo's height (3rem)
-     and lines its words up at the bottom. With line-height 1, Inter's baseline is 0.136em above
-     the bottom of each word's box, so the negative margin puts the baseline on the bottom.
+     and lines its words up at the bottom. With line-height 1, Ellis May Display's baseline is
+     0.18em above the bottom of each word's box, so the negative margin puts it on the bottom.
      The row's height never changes, so the header doesn't either. */
   :global(html.section-nav) .bar {
     flex-wrap: nowrap;
@@ -265,17 +268,21 @@ const legal = [
     display: flex; /* hug the word, with no extra line space under it */
   }
   :global(html.section-nav) nav a {
-    font-size: calc(0.98rem * (1 + (var(--max-scale, 4.08) - 1) * var(--grow, 0)));
+    font-size: calc(1rem * (1 + (var(--max-scale, 5.03) - 1) * var(--grow, 0)));
     line-height: 1;
     padding: 0;
     border: 0;
-    margin-bottom: -0.136em;
+    margin-bottom: -0.18em;
   }
+  /* Nav words are lowercase in Ellis May Display, like the headline (the font has only a few
+     capitals, so lowercase keeps every letter in it) */
   nav a {
     display: inline-block;
-    font-family: var(--sans);
-    font-weight: 500;
-    font-size: 0.98rem;
+    font-family: var(--display);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    text-transform: lowercase;
+    font-size: 1rem;
     white-space: nowrap;
     color: var(--navy);
     text-decoration: none;
@@ -313,7 +320,7 @@ const legal = [
       align-items: center;
     }
     :global(html.section-nav) nav a {
-      font-size: 1.6rem;
+      font-size: 1.75rem;
       line-height: normal;
       margin: 0;
       font-weight: 700;

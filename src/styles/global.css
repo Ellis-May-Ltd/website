@@ -1,7 +1,7 @@
 @import '@fontsource-variable/inter';
 @import '@fontsource-variable/inter/wght-italic.css';
 
-/* Ellis May Display: the brand display face, built from the logo ring. Home page headline only for now
+/* Ellis May Display: the brand display face, built from the logo ring. Home page headline and the nav
    (it has lowercase a–z, the capitals C, T, E and M, and basic punctuation). */
 @font-face {
   font-family: 'Ellis May Display';
