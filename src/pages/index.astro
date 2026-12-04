@@ -106,18 +106,17 @@ const services = await getServices();
   }
   /* Keep the text above the lines, which are pulled up underneath it */
   .hero .wrap {
+    width: 100%; /* without this the flex layout shrinks and centres it, out of line with the logo */
     position: relative;
     z-index: 1;
   }
   .actions {
     margin-top: 2rem;
   }
+  /* Lines run the full width of the screen */
   .lines {
     width: 100%;
-    margin-top: clamp(-7rem, -8vw, -3rem);
-    padding-inline: clamp(0rem, 2vw, 2rem);
-    max-width: 90rem;
-    margin-inline: auto;
+    margin-top: clamp(-5rem, -6vw, -2rem);
   }
 
   /* Sections */
