@@ -11,24 +11,32 @@
 ---
 
 <h1 class="clarity" aria-label="Turning complexity into clarity">
-  <span class="row" aria-hidden="true">Turning complexity into</span>
-  <span class="row" aria-hidden="true"><span class="clarity-c" data-clarity-c>C</span>larity.</span>
+  <span class="row lead" aria-hidden="true">Turning complexity into</span>
+  <span class="row big" aria-hidden="true"><span class="clarity-c" data-clarity-c>C</span>larity.</span>
 </h1>
 
 <style>
   .clarity {
     font-family: var(--display);
     font-weight: 700;
-    /* Sized so "Turning complexity into" fits on one line inside the content width */
-    font-size: clamp(2.25rem, calc((min(var(--wide), 100vw) - 2 * var(--gutter)) / 12.1), 7rem);
-    line-height: 1.12;
     letter-spacing: -0.01em;
     max-width: none;
-    margin: 0 0 0.45em;
+    margin: 0 0 0.3em;
   }
   .row {
     display: block;
+  }
+  /* First line at a normal heading size */
+  .lead {
+    font-size: clamp(1.6rem, 3.2vw, 2.6rem);
+    line-height: 1.2;
     text-wrap: balance;
+  }
+  /* "Clarity." much larger, sized so it always fits the content width */
+  .big {
+    font-size: clamp(4rem, calc((min(var(--wide), 100vw) - 2 * var(--gutter)) / 3.7), 13rem);
+    line-height: 1;
+    margin-top: 0.02em;
   }
   :global(html.c-dock) .clarity-c {
     color: transparent;

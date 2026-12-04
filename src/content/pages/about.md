@@ -13,4 +13,4 @@ On government programmes, that means service design, coordinating research, writ
 
 ## Working with me
 
-I'm based in Bristol and work across the UK, remotely or on site. If you've got something complicated that needs to become clear, [get in touch](/contact/).
+I'm based in Bristol and work across the UK, remotely or on site. If you've got something complicated that needs to become clear, [get in touch](/#contact).
