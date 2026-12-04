@@ -84,8 +84,8 @@ const legal = [
     <script>
       // Section nav. On the home page there are no visible section headings: the nav does the job.
       // Wider screens: as a section scrolls into view, its word in the nav grows (up to 1.75 times),
-      // and shrinks as it leaves. It uses transform: scale, so the words grow in place and never
-      // push each other around. Nav clicks scroll smoothly, so the same growing happens on the way.
+      // easing the other words aside, and shrinks as it leaves. It follows the scroll exactly, so
+      // it's smooth. Nav clicks scroll smoothly too, so the same growing happens on the way.
       // Phones: the nav shows one word at a time. The words sit in a column behind a one-word
       // window, and the column moves with the scroll, so the next section's word pushes the last
       // one up (or back down when scrolling up).
@@ -217,17 +217,20 @@ const legal = [
     flex-wrap: wrap;
     gap: 0.25rem 1.5rem;
   }
-  /* Home page: extra room so a word can grow to 1.75 times without touching its neighbours */
+  /* Home page: the word for the section in view grows to 1.75 times (--grow goes 0 to 1 as you
+     scroll, see the script below). It takes up real space, so it eases its neighbours aside.
+     The row is a fixed height and doesn't wrap, so the header never changes size as words grow. */
   :global(html.section-nav) nav ul {
-    gap: 0.25rem 3.5rem;
+    flex-wrap: nowrap;
+    align-items: center;
+    height: 3rem;
   }
   nav a {
     display: inline-block;
-    transform: scale(calc(1 + 0.75 * var(--grow, 0)));
-    transform-origin: center;
     font-family: var(--sans);
     font-weight: 500;
-    font-size: 0.98rem;
+    font-size: calc(0.98rem * (1 + 0.75 * var(--grow, 0)));
+    white-space: nowrap;
     color: var(--navy);
     text-decoration: none;
     padding-block: 0.3em;
@@ -259,6 +262,7 @@ const legal = [
       flex-wrap: nowrap;
       align-items: flex-end;
       gap: 0;
+      height: auto;
       transform: translateY(calc(-2.6rem * var(--pos, -1)));
     }
     :global(html.section-nav) nav li {
@@ -267,7 +271,6 @@ const legal = [
       align-items: center;
     }
     :global(html.section-nav) nav a {
-      transform: none;
       font-size: 1.6rem;
       font-weight: 700;
       letter-spacing: -0.03em;
