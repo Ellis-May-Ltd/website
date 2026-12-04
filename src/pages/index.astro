@@ -15,9 +15,6 @@ const services = await getServices();
   <section class="hero">
     <div class="wrap">
       <ClarityHeadline />
-      <p class="actions">
-        <a class="button" href="#contact">Get in touch</a>
-      </p>
     </div>
     <div class="lines">
       <ClarityLines />
@@ -62,7 +59,7 @@ const services = await getServices();
   <section id="contact" class="section" aria-labelledby="contact-title">
     <div class="wrap contact">
       <div>
-        <h2 id="contact-title" class="visually-hidden">Contact</h2>
+        <h2 id="contact-title">Get in touch</h2>
         <p class="lede">Tell me a little about what you're working on and I'll get back to you.</p>
         <p>Or email <a href={`mailto:${site.email}`}>{site.email}</a></p>
       </div>
@@ -116,9 +113,6 @@ const services = await getServices();
     width: 100%; /* without this the flex layout shrinks and centres it, out of line with the logo */
     position: relative;
     z-index: 1;
-  }
-  .actions {
-    margin-top: 2rem;
   }
   /* Lines run the full width of the screen */
   .lines {
@@ -197,7 +191,10 @@ const services = await getServices();
     }
   }
 
-  /* Contact */
+  /* Contact: the one section with a visible heading */
+  .contact h2 {
+    font-size: clamp(2rem, 4.5vw, 3.25rem);
+  }
   .contact {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
