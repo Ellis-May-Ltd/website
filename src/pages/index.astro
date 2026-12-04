@@ -1,46 +1,252 @@
 ---
+// The whole site is one scrolling page. Each section has an id so the nav can jump to it.
 import Base from '../layouts/Base.astro';
 import ClarityLines from '../components/ClarityLines.astro';
+import ClarityHeadline from '../components/ClarityHeadline.astro';
+import { getServices } from '../lib/content';
 import { site } from '../site.config';
+
+const services = await getServices();
 ---
 
 <Base>
   <section class="hero">
     <div class="wrap">
-      <h1>{site.tagline}</h1>
-      <p class="coming-soon">Coming soon</p>
+      <ClarityHeadline />
       <p class="actions">
-        <a class="button" href="/contact/">Get in touch</a>
+        <a class="button" href="#contact">Get in touch</a>
       </p>
     </div>
     <div class="lines">
       <ClarityLines />
     </div>
   </section>
+
+  <section id="about" class="section" aria-labelledby="about-title">
+    <div class="wrap">
+      <h2 id="about-title">About me</h2>
+      <p class="coming-soon">Coming soon</p>
+    </div>
+  </section>
+
+  <section id="services" class="services" aria-labelledby="services-title">
+    <ul class="tiles">
+      <li class="tile tile-head">
+        <h2 id="services-title">Services<span class="dot" aria-hidden="true">.</span></h2>
+      </li>
+      {
+        services.map((s) => (
+          <li class="tile">
+            <h3>{s.data.title}</h3>
+            <p>{s.data.summary}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section id="case-studies" class="section" aria-labelledby="case-studies-title">
+    <div class="wrap">
+      <h2 id="case-studies-title">Case studies</h2>
+      <p class="coming-soon">Coming soon</p>
+    </div>
+  </section>
+
+  <section id="contact" class="section" aria-labelledby="contact-title">
+    <div class="wrap contact">
+      <div>
+        <h2 id="contact-title">Get in touch</h2>
+        <p class="lede">Tell me a little about what you're working on and I'll get back to you.</p>
+        <p>Or email <a href={`mailto:${site.email}`}>{site.email}</a></p>
+      </div>
+      <!-- Netlify picks this form up automatically and emails each message (see README) -->
+      <form name="contact" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="company-website">
+        <input type="hidden" name="form-name" value="contact" />
+        <p class="visually-hidden" aria-hidden="true">
+          <label>Leave this empty <input name="company-website" tabindex="-1" autocomplete="off" /></label>
+        </p>
+
+        <div class="field">
+          <label for="name">Your name</label>
+          <input id="name" name="name" type="text" autocomplete="name" required />
+        </div>
+        <div class="field">
+          <label for="email">Email address</label>
+          <input id="email" name="email" type="email" autocomplete="email" required />
+        </div>
+        <div class="field">
+          <label for="organisation">Organisation <span class="opt">(optional)</span></label>
+          <input id="organisation" name="organisation" type="text" autocomplete="organization" />
+        </div>
+        <div class="field">
+          <label for="message">How can I help?</label>
+          <textarea id="message" name="message" rows="7" required></textarea>
+        </div>
+        <p class="privacy">I'll only use your details to reply to you. <a href="/privacy/">Privacy notice</a></p>
+        <button class="button" type="submit">Send message</button>
+      </form>
+    </div>
+  </section>
 </Base>
 
 <style>
+  /* Bold, full-screen hero (the header is about 5.75rem tall on desktop) */
   .hero {
-    padding-top: clamp(3.5rem, 10vw, 7.5rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: clamp(3.5rem, 8vw, 6rem);
     padding-bottom: clamp(2.5rem, 6vw, 4rem);
     overflow: hidden;
   }
+  @media (min-width: 48rem) {
+    .hero {
+      min-height: calc(100svh - 5.75rem);
+    }
+  }
   /* Keep the text above the lines, which are pulled up underneath it */
   .hero .wrap {
+    width: 100%; /* without this the flex layout shrinks and centres it, out of line with the logo */
     position: relative;
     z-index: 1;
-  }
-  .hero h1 {
-    max-width: 11em;
-    margin-bottom: 0.6em;
   }
   .actions {
     margin-top: 2rem;
   }
+  /* Lines run the full width of the screen */
   .lines {
-    margin-top: clamp(-7rem, -8vw, -3rem);
-    padding-inline: clamp(0rem, 2vw, 2rem);
-    max-width: 90rem;
-    margin-inline: auto;
+    width: 100%;
+    margin-top: clamp(-5rem, -6vw, -2rem);
+  }
+
+  /* Sections */
+  .section {
+    border-top: 1px solid var(--stone);
+  }
+  .section h2 {
+    font-size: clamp(2rem, 4.5vw, 3.25rem);
+  }
+
+  /* Services: full-width tiles in a chequerboard of white and paper */
+  .services {
+    border-top: 1px solid var(--stone);
+  }
+  .tiles {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .tile {
+    padding: clamp(2.5rem, 5vw, 4.5rem) clamp(1.5rem, 6vw, 6rem);
+    background: var(--paper);
+  }
+  .tile:nth-child(even) {
+    background: var(--surface);
+  }
+  .tile-head {
+    display: flex;
+    align-items: center;
+  }
+  .tile-head h2 {
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    margin: 0;
+  }
+  .dot {
+    color: var(--blue);
+  }
+  .tile h3 {
+    font-size: clamp(1.4rem, 2vw, 1.75rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    margin: 0 0 1.1rem;
+  }
+  /* Short blue rule under each title */
+  .tile h3::after {
+    content: '';
+    display: block;
+    width: 3rem;
+    height: 3px;
+    background: var(--blue);
+    margin-top: 1rem;
+  }
+  .tile p {
+    margin: 0;
+    max-width: 30em;
+  }
+  @media (max-width: 60rem) {
+    .tiles {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    /* keep the chequerboard with two columns */
+    .tile:nth-child(even) {
+      background: var(--paper);
+    }
+    .tile:nth-child(4n + 2),
+    .tile:nth-child(4n + 3) {
+      background: var(--surface);
+    }
+  }
+  @media (max-width: 38rem) {
+    .tiles {
+      grid-template-columns: 1fr;
+    }
+    .tile:nth-child(n) {
+      background: var(--paper);
+    }
+    .tile {
+      border-top: 1px solid var(--stone);
+    }
+  }
+
+  /* Contact */
+  .contact {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    gap: 2rem 4rem;
+    align-items: start;
+  }
+  form {
+    font-family: var(--sans);
+  }
+  .field {
+    margin-bottom: 1.5rem;
+  }
+  label {
+    display: block;
+    font-weight: 500;
+    color: var(--navy);
+    margin-bottom: 0.4rem;
+  }
+  .opt {
+    font-weight: 400;
+    color: var(--grey);
+  }
+  input,
+  textarea {
+    width: 100%;
+    font: inherit;
+    font-size: 1rem;
+    color: var(--ink);
+    background: var(--surface);
+    border: 1.5px solid var(--grey);
+    border-radius: 6px;
+    padding: 0.7rem 0.85rem;
+  }
+  input:focus-visible,
+  textarea:focus-visible {
+    border-color: var(--blue);
+  }
+  textarea {
+    resize: vertical;
+    line-height: 1.5;
+  }
+  .privacy {
+    font-size: var(--step--1);
+    color: var(--grey);
+    margin-bottom: 1.5rem;
   }
 </style>

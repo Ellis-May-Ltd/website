@@ -1,0 +1,181 @@
+---
+// Home page headline: "Turning complexity into / clarity." set in Ellis May Display.
+// The c of "clarity" is drawn at exactly the size of the header logo ring and lines up with its
+// left edge, so as the visitor scrolls it travels straight up with the word and lands on the logo:
+// the ring thins to the logo's weight, the blue EM fades in, and the real logo file takes over.
+// How it stays in sync: the moving mark is an absolutely positioned element on the page (not
+// position: fixed), so the browser scrolls it with the text. The docking is done with CSS
+// scroll-driven animations, so it runs on the browser's scroll thread. Browsers without
+// scroll-driven animations (Firefox today) get the same maths from a small scroll handler.
+// With JavaScript off, or reduced motion on, it is a normal headline and the header logo shows.
+---
+
+<h1 class="clarity" aria-label="Turning complexity into clarity">
+  <span class="row lead" aria-hidden="true">Turning complexity into</span>
+  <span class="row big" aria-hidden="true"><span class="clarity-c" data-clarity-c>c</span>larity.</span>
+</h1>
+
+<style>
+  .clarity {
+    font-family: var(--display);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    max-width: none;
+    margin: 0 0 0.3em;
+  }
+  .row {
+    display: block;
+  }
+  .lead {
+    font-size: clamp(1.4rem, 2.6vw, 2rem);
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+  /* Sized so the c's ring is exactly the header logo's ring: the logo is 3rem wide, its ring's
+     outer radius is 96/196 of that, and the c's outer radius is 0.292em. The negative margin
+     lines the ring's left edge up with the logo ring's left edge. */
+  .big {
+    font-size: calc(3rem * 96 / 196 / 0.292);
+    line-height: 1;
+    margin-top: 0.05em;
+    margin-left: calc(3rem * 2 / 196 - 0.036em);
+  }
+  :global(html.c-dock) .clarity-c {
+    color: transparent;
+  }
+</style>
+
+<script>
+  // Glyph geometry of the lowercase c in Ellis May Display, in em (from the font build)
+  const G = { cx: 0.328, cy: 0.28, R: 0.292, stroke: 0.108, ascent: 0.9 };
+
+  const c = document.querySelector<HTMLElement>('[data-clarity-c]');
+  const logo = document.getElementById('siteLogo');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (c && logo && !reduce) {
+    const root = document.documentElement;
+    const cssScroll = CSS.supports('animation-timeline: scroll()');
+
+    // The logo mark. Ring A is drawn at the font's weight (what the c looks like); ring B is the
+    // logo's own ring (public/brand/ellismay-mark-light.svg). A fades into B as it docks.
+    const sw = (96 * G.stroke) / G.R;
+    const r = 96 - sw / 2;
+    const a = (32 * Math.PI) / 180;
+    const x = 120 + r * Math.cos(a);
+    const mark = document.createElement('div');
+    mark.className = 'cdock';
+    mark.setAttribute('aria-hidden', 'true');
+    mark.innerHTML = `<div class="cdock-pin"><svg class="cdock-mark" viewBox="22 22 196 196">
+      <path class="cdock-a" fill="none" stroke="#13254A" stroke-width="${sw}" d="M${x} ${120 - r * Math.sin(a)} A${r} ${r} 0 1 0 ${x} ${120 + r * Math.sin(a)}"/>
+      <path class="cdock-b" fill="none" stroke="#13254A" stroke-width="26" d="M190.4 76 A83 83 0 1 0 190.4 164"/>
+      <g class="cdock-em" fill="#2F6FED"><rect x="71" y="84" width="16" height="72"/><rect x="71" y="84" width="34" height="16"/><rect x="71" y="112" width="30" height="16"/><rect x="71" y="140" width="34" height="16"/><polygon points="113,156 113,84 130,84 141,104 152,84 169,84 169,156 153,156 153,113 144,130 138,130 129,113 129,156"/></g>
+    </svg></div>`;
+    document.body.append(mark);
+    const pin = mark.firstElementChild as HTMLElement;
+    const svg = pin.firstElementChild as SVGSVGElement;
+    const emG = svg.querySelector('.cdock-em') as SVGGElement;
+    const ringA = svg.querySelector('.cdock-a') as SVGPathElement;
+    const ringB = svg.querySelector('.cdock-b') as SVGPathElement;
+
+    const style = document.createElement('style');
+    style.textContent = `
+      .cdock{position:absolute;left:0;top:0;z-index:60;pointer-events:none}
+      .cdock-mark{display:block;width:100%;height:100%;overflow:visible;transform-origin:50% 50%}
+      .cdock-em{transform-box:view-box;transform-origin:120px 120px;opacity:0}
+      .cdock-b{opacity:0}`;
+    document.head.append(style);
+    const kf = document.createElement('style');
+    document.head.append(kf);
+
+    let P = { S0: 0, S1: 1, max: 1, k: 1, dx: 0, dy: 0 };
+    const clamp = (v: number) => Math.min(1, Math.max(0, v));
+    const lerp = (p: number, q: number, t: number) => p + (q - p) * t;
+
+    const main = document.getElementById('main');
+
+    function layout() {
+      // While the home page is short, it can't scroll far enough for the C to reach the header
+      // at scroll speed. Add just enough space above the footer; this drops to 0 once the page
+      // has more content.
+      if (main) main.style.minHeight = '';
+      const y0 = window.scrollY;
+      const cr = c!.getBoundingClientRect();
+      const em = cr.height / 1.16; // inline box of the C = ascent + descent = 1.16em
+      const cx = cr.left + window.scrollX + G.cx * em;
+      const cyDoc = cr.top + y0 + (G.ascent - G.cy) * em;
+      const R0 = G.R * em;
+      const box = (R0 * 196) / 96;
+      Object.assign(mark.style, {
+        left: `${cx - box / 2}px`,
+        top: `${cyDoc - box / 2}px`,
+        width: `${box}px`,
+        height: `${box}px`,
+      });
+
+      // Header logo (header is sticky at the top, so this is the same at any scroll position)
+      const lr = logo!.getBoundingClientRect();
+      const ex = lr.left + window.scrollX + lr.width / 2;
+      const ey = lr.top + lr.height / 2;
+      const eR = (lr.width * 96) / 196;
+
+      const S1raw = cyDoc - ey; // scroll at which the C reaches the header logo
+      const short = S1raw - (root.scrollHeight - window.innerHeight);
+      if (main && short > 0) main.style.minHeight = `${main.offsetHeight + Math.ceil(short)}px`;
+      const max = Math.max(1, root.scrollHeight - window.innerHeight);
+      const S1 = Math.min(max, Math.max(1, S1raw));
+      const S0 = Math.max(0, S1 - Math.max(120, 4 * R0)); // docking starts here
+      P = { S0, S1, max, k: eR / R0, dx: ex - cx, dy: -(S1raw - S1) }; // dy is 0 once the page is long enough
+
+      if (cssScroll) writeKeyframes();
+      else frame();
+      root.classList.add('c-dock');
+    }
+
+    const pct = (v: number) => `${((v / P.max) * 100).toFixed(4)}%`;
+    function writeKeyframes() {
+      const { S0, S1, max, k, dx, dy } = P;
+      const sB = S0 + (S1 - S0) * 0.35;
+      const s1a = Math.max(0, S1 - 0.5); // half a pixel before docking
+      const end = `translate(${dx}px, ${dy}px) scale(${k})`;
+      const tl = 'animation-timeline: scroll(root block)';
+      kf.textContent = `
+        @keyframes cdockPin{0%{transform:translateY(0);opacity:1}${pct(s1a)}{opacity:1}${pct(S1)}{transform:translateY(0);opacity:0}100%{transform:translateY(${max - S1}px);opacity:0}}
+        @keyframes cdockLogo{0%{opacity:0}${pct(s1a)}{opacity:0}${pct(S1)}{opacity:1}100%{opacity:1}}
+        @keyframes cdockMove{0%{transform:translate(0,0) scale(1)}${pct(S0)}{transform:translate(0,0) scale(1)}${pct(S1)}{transform:${end}}100%{transform:${end}}}
+        @keyframes cdockBuild{0%{opacity:0;transform:scale(.55)}${pct(sB)}{opacity:0;transform:scale(.55)}${pct(S1)}{opacity:1;transform:scale(1)}100%{opacity:1;transform:scale(1)}}
+        @keyframes cdockIn{0%{opacity:0}${pct(sB)}{opacity:0}${pct(S1)}{opacity:1}100%{opacity:1}}
+        @keyframes cdockOut{0%{opacity:1}${pct(sB)}{opacity:1}${pct(S1)}{opacity:0}100%{opacity:0}}
+        .cdock-pin{animation:cdockPin 1ms linear both;${tl}}
+        #siteLogo{animation:cdockLogo 1ms linear both;${tl}}
+        .cdock-mark{animation:cdockMove 1ms linear both;${tl}}
+        .cdock-em{animation:cdockBuild 1ms linear both;${tl}}
+        .cdock-b{animation:cdockIn 1ms linear both;${tl}}
+        .cdock-a{animation:cdockOut 1ms linear both;${tl}}`;
+    }
+
+    // Fallback: same maths on scroll (the C still scrolls natively until it docks)
+    function frame() {
+      const { S0, S1, k, dx, dy } = P;
+      const y = window.scrollY;
+      const t = clamp((y - S0) / Math.max(1, S1 - S0));
+      const docked = y >= S1 - 0.5;
+      pin.style.transform = `translateY(${Math.max(0, y - S1)}px)`;
+      pin.style.opacity = docked ? '0' : '1';
+      logo!.style.opacity = docked ? '1' : '0';
+      svg.style.transform = `translate(${dx * t}px, ${dy * t}px) scale(${lerp(1, k, t)})`;
+      const b = clamp((t - 0.35) / 0.65);
+      emG.style.opacity = String(b);
+      emG.style.transform = `scale(${lerp(0.55, 1, b)})`;
+      ringB.style.opacity = String(b);
+      ringA.style.opacity = String(1 - b);
+    }
+    if (!cssScroll) window.addEventListener('scroll', frame, { passive: true });
+
+    // Re-measure when anything changes size (fonts loading, window resizing, images)
+    new ResizeObserver(() => layout()).observe(document.body);
+    window.addEventListener('resize', layout);
+    document.fonts.ready.then(layout);
+    layout();
+  }
+</script>
