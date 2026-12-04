@@ -83,8 +83,8 @@ const legal = [
 
     <script>
       // Section nav. On the home page there are no visible section headings: the nav does the job.
-      // Wider screens: as a section scrolls into view, its word in the nav grows (to a third
-      // of the size of "clarity." in the headline), easing the other words aside, and shrinks as it leaves. It follows the scroll exactly, so
+      // Wider screens: as a section scrolls into view, its word in the nav grows (to twice
+      // its normal size), easing the other words aside, and shrinks as it leaves. It follows the scroll exactly, so
       // it's smooth. Nav clicks scroll smoothly too, so the same growing happens on the way.
       // Phones: the nav shows one word at a time. The words sit in a column behind a one-word
       // window, and the column moves with the scroll, so the next section's word pushes the last
@@ -100,15 +100,14 @@ const legal = [
         document.documentElement.classList.add('section-nav');
         const clamp = (n: number) => Math.max(0, Math.min(1, n));
 
-        // How big a word may grow: a third of the size of "clarity." (see ClarityHeadline.astro),
-        // which is 1.68 times the normal 1rem, or less
+        // How big a word may grow: twice the normal 1rem, or less
         // if the biggest word wouldn't fit between the logo and the edge at that size
         const nav = list.parentElement as HTMLElement;
         const logo = document.querySelector<HTMLElement>('.wordmark');
         const fit = () => {
           const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
           const normal = rem;
-          const full = (3 * 96) / 196 / 0.292 / 3; // a third of the clarity size, in rem
+          const full = 2; // in rem
           const bar = nav.parentElement as HTMLElement;
           const barStyle = getComputedStyle(bar);
           const room =
@@ -248,8 +247,7 @@ const legal = [
     gap: 0.25rem 1.5rem;
   }
   /* Home page: the word for the section in view grows (--grow goes 0 to 1 as you scroll, see the
-     script below) to a third of the size of "clarity." in the headline (where the c is exactly
-     the logo ring): 1.68 times the normal 1rem. Narrower
+     script below) to twice the normal 1rem. Narrower
      screens get --max-scale from the script, as big as fits. The word takes up real space, so
      it eases its neighbours aside.
      All the words sit on one line, the bottom of the logo: the row is the logo's height (3rem)
@@ -268,7 +266,7 @@ const legal = [
     display: flex; /* hug the word, with no extra line space under it */
   }
   :global(html.section-nav) nav a {
-    font-size: calc(1rem * (1 + (var(--max-scale, 1.68) - 1) * var(--grow, 0)));
+    font-size: calc(1rem * (1 + (var(--max-scale, 2) - 1) * var(--grow, 0)));
     line-height: 1;
     padding: 0;
     border: 0;
