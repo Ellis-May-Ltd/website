@@ -82,6 +82,62 @@ const legal = [
     </footer>
 
     <script>
+      // Section nav. On the home page there are no visible section headings: instead, as a section
+      // scrolls into view, its word in the nav grows (up to 1.5 times), and shrinks as it leaves.
+      // It uses transform: scale, so the words grow in place and never push each other around.
+      // Clicking a nav word scrolls smoothly, so the same growing happens on the way there.
+      const header = document.querySelector<HTMLElement>('.site-header');
+      const links = [...document.querySelectorAll<HTMLAnchorElement>('nav a[href^="/#"]')];
+      const items = links
+        .map((a) => ({ a, section: document.getElementById(a.hash.slice(1)) }))
+        .filter((i): i is { a: HTMLAnchorElement; section: HTMLElement } => !!i.section);
+
+      if (header && items.length) {
+        const root = document.documentElement;
+        root.classList.add('section-nav');
+        // Phones: the sticky section labels sit just under the header, whatever its height
+        const setHeaderHeight = () => root.style.setProperty('--header-h', `${header.offsetHeight}px`);
+        new ResizeObserver(setHeaderHeight).observe(header);
+        setHeaderHeight();
+
+        let queued = false;
+        const update = () => {
+          queued = false;
+          // A reading line just below the header (where a section lands when its nav word is
+          // clicked, see scroll-padding-top in global.css). Where two sections meet on
+          // the line their words are half grown each; a section's word is full size once the
+          // line is `fade / 2` pixels inside it, and gone when it's that far outside.
+          const top = header.offsetHeight;
+          const line = top + 80;
+          const fade = 150;
+          let best: HTMLAnchorElement | null = null;
+          let bestAmount = 0.5;
+          for (const { a, section } of items) {
+            const r = section.getBoundingClientRect();
+            const inside = Math.min(line - r.top, r.bottom - line); // below 0 means outside
+            const amount = Math.max(0, Math.min(1, 0.5 + inside / fade));
+            a.style.setProperty('--grow', amount.toFixed(3));
+            if (amount >= bestAmount) {
+              bestAmount = amount;
+              best = a;
+            }
+          }
+          for (const { a } of items) {
+            if (a === best) a.setAttribute('aria-current', 'location');
+            else a.removeAttribute('aria-current');
+          }
+        };
+        const queue = () => {
+          if (!queued) {
+            queued = true;
+            requestAnimationFrame(update);
+          }
+        };
+        window.addEventListener('scroll', queue, { passive: true });
+        window.addEventListener('resize', queue);
+        update();
+      }
+
       // Draw any Mermaid diagrams on the page. The library only loads when a diagram exists.
       const blocks = document.querySelectorAll('pre > code.language-mermaid');
       if (blocks.length) {
@@ -160,7 +216,14 @@ const legal = [
     flex-wrap: wrap;
     gap: 0.25rem 1.5rem;
   }
+  /* Home page: extra room so a word can grow to 1.5 times without touching its neighbours */
+  :global(html.section-nav) nav ul {
+    gap: 0.25rem 2.5rem;
+  }
   nav a {
+    display: inline-block;
+    transform: scale(calc(1 + 0.5 * var(--grow, 0)));
+    transform-origin: center;
     font-family: var(--sans);
     font-weight: 500;
     font-size: 0.98rem;
@@ -172,8 +235,14 @@ const legal = [
   nav a:hover {
     border-bottom-color: var(--stone);
   }
-  nav a[aria-current='page'] {
+  nav a[aria-current] {
     border-bottom-color: var(--blue);
+  }
+  /* Phones, home page: the nav is replaced by the big sticky section labels */
+  @media (max-width: 48rem) {
+    :global(html.section-nav) nav {
+      display: none;
+    }
   }
   .site-footer {
     background: var(--navy);

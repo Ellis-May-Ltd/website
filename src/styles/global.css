@@ -49,6 +49,12 @@ html {
   /* the header is sticky, so keep jump-link targets clear of it */
   scroll-padding-top: 6rem;
 }
+/* Nav clicks glide to the section, so the nav word grows on the way (see Base.astro) */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
 
 body {
   margin: 0;
