@@ -1,8 +1,7 @@
 ---
 // The whole site is one scrolling page. Each section has an id so the nav can jump to it.
 // There are no visible section headings: the nav word for the section in view grows instead
-// (see the script in src/layouts/Base.astro). Each section keeps a hidden h2 for screen readers,
-// and a .section-label that only shows on phones, where it sticks under the header.
+// (see the script in src/layouts/Base.astro). Each section keeps a hidden h2 for screen readers.
 import Base from '../layouts/Base.astro';
 import ClarityLines from '../components/ClarityLines.astro';
 import ClarityHeadline from '../components/ClarityHeadline.astro';
@@ -26,7 +25,6 @@ const services = await getServices();
   </section>
 
   <section id="about" class="section" aria-labelledby="about-title">
-    <div class="section-label" aria-hidden="true">About</div>
     <div class="wrap">
       <h2 id="about-title" class="visually-hidden">About me</h2>
       <p class="coming-soon">About me coming soon</p>
@@ -34,7 +32,6 @@ const services = await getServices();
   </section>
 
   <section id="services" class="services" aria-labelledby="services-title">
-    <div class="section-label" aria-hidden="true">Services</div>
     <h2 id="services-title" class="visually-hidden">Services</h2>
     <ul class="tiles">
       {
@@ -49,7 +46,6 @@ const services = await getServices();
   </section>
 
   <section id="case-studies" class="section" aria-labelledby="case-studies-title">
-    <div class="section-label" aria-hidden="true">Case studies</div>
     <div class="wrap">
       <h2 id="case-studies-title" class="visually-hidden">Case studies</h2>
       <p class="coming-soon">Case studies coming soon</p>
@@ -57,7 +53,6 @@ const services = await getServices();
   </section>
 
   <section id="testimonials" class="section" aria-labelledby="testimonials-title">
-    <div class="section-label" aria-hidden="true">Testimonials</div>
     <div class="wrap">
       <h2 id="testimonials-title" class="visually-hidden">Testimonials</h2>
       <p class="coming-soon">Testimonials coming soon</p>
@@ -65,10 +60,9 @@ const services = await getServices();
   </section>
 
   <section id="contact" class="section" aria-labelledby="contact-title">
-    <div class="section-label" aria-hidden="true">Contact</div>
     <div class="wrap contact">
       <div>
-        <h2 id="contact-title">Get in touch</h2>
+        <h2 id="contact-title" class="visually-hidden">Contact</h2>
         <p class="lede">Tell me a little about what you're working on and I'll get back to you.</p>
         <p>Or email <a href={`mailto:${site.email}`}>{site.email}</a></p>
       </div>
@@ -136,9 +130,6 @@ const services = await getServices();
   .section {
     border-top: 1px solid var(--stone);
   }
-  .section h2 {
-    font-size: clamp(2rem, 4.5vw, 3.25rem);
-  }
 
   /* Services: full-width tiles in a chequerboard of white and paper, two across */
   .services {
@@ -187,41 +178,6 @@ const services = await getServices();
     }
     .tile {
       border-top: 1px solid var(--stone);
-    }
-  }
-
-  /* Section labels: hidden on wider screens (the nav does the job). On phones the nav is hidden
-     and each section's label sticks under the header, so the next one pushes it up and away. */
-  .section-label {
-    display: none;
-  }
-  @media (max-width: 48rem) {
-    .section-label {
-      display: block;
-      position: sticky;
-      top: var(--header-h, 5rem);
-      z-index: 5;
-      padding: 0.6rem var(--gutter);
-      background: var(--paper);
-      border-bottom: 1px solid var(--stone);
-      font-size: 2rem;
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      line-height: 1.2;
-      color: var(--navy);
-    }
-    /* the padding moves inside, so each label stays stuck right to the end of its section */
-    .section {
-      padding-block: 0;
-    }
-    .section > .wrap {
-      padding-block: 2rem clamp(3rem, 7vw, 5.5rem);
-    }
-    .tile {
-      padding-inline: var(--gutter); /* line the text up with the label */
-    }
-    .tiles .tile:first-child {
-      border-top: 0;
     }
   }
 

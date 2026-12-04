@@ -82,46 +82,47 @@ const legal = [
     </footer>
 
     <script>
-      // Section nav. On the home page there are no visible section headings: instead, as a section
-      // scrolls into view, its word in the nav grows (up to 1.5 times), and shrinks as it leaves.
-      // It uses transform: scale, so the words grow in place and never push each other around.
-      // Clicking a nav word scrolls smoothly, so the same growing happens on the way there.
+      // Section nav. On the home page there are no visible section headings: the nav does the job.
+      // Wider screens: as a section scrolls into view, its word in the nav grows (up to 1.75 times),
+      // and shrinks as it leaves. It uses transform: scale, so the words grow in place and never
+      // push each other around. Nav clicks scroll smoothly, so the same growing happens on the way.
+      // Phones: the nav shows one word at a time. The words sit in a column behind a one-word
+      // window, and the column moves with the scroll, so the next section's word pushes the last
+      // one up (or back down when scrolling up).
       const header = document.querySelector<HTMLElement>('.site-header');
+      const list = document.querySelector<HTMLElement>('nav ul');
       const links = [...document.querySelectorAll<HTMLAnchorElement>('nav a[href^="/#"]')];
       const items = links
         .map((a) => ({ a, section: document.getElementById(a.hash.slice(1)) }))
         .filter((i): i is { a: HTMLAnchorElement; section: HTMLElement } => !!i.section);
 
-      if (header && items.length) {
-        const root = document.documentElement;
-        root.classList.add('section-nav');
-        // Phones: the sticky section labels sit just under the header, whatever its height
-        const setHeaderHeight = () => root.style.setProperty('--header-h', `${header.offsetHeight}px`);
-        new ResizeObserver(setHeaderHeight).observe(header);
-        setHeaderHeight();
+      if (header && list && items.length) {
+        document.documentElement.classList.add('section-nav');
+        const clamp = (n: number) => Math.max(0, Math.min(1, n));
 
         let queued = false;
         const update = () => {
           queued = false;
           // A reading line just below the header (where a section lands when its nav word is
-          // clicked, see scroll-padding-top in global.css). Where two sections meet on
-          // the line their words are half grown each; a section's word is full size once the
-          // line is `fade / 2` pixels inside it, and gone when it's that far outside.
-          const top = header.offsetHeight;
-          const line = top + 80;
+          // clicked, see scroll-padding-top in global.css). Where two sections meet on the line
+          // each word is half grown; a word is full size once the line is `fade / 2` pixels
+          // inside its section, and back to normal when it's that far outside.
+          const line = header.offsetHeight + 80;
           const fade = 150;
           let best: HTMLAnchorElement | null = null;
           let bestAmount = 0.5;
+          let pos = -1; // phones: which word shows (-1 is a blank slot above the first, for the hero)
           for (const { a, section } of items) {
             const r = section.getBoundingClientRect();
-            const inside = Math.min(line - r.top, r.bottom - line); // below 0 means outside
-            const amount = Math.max(0, Math.min(1, 0.5 + inside / fade));
+            const amount = clamp(0.5 + Math.min(line - r.top, r.bottom - line) / fade);
             a.style.setProperty('--grow', amount.toFixed(3));
+            pos += clamp(0.5 + (line - r.top) / fade); // counts section tops passed, smoothly
             if (amount >= bestAmount) {
               bestAmount = amount;
               best = a;
             }
           }
+          list.style.setProperty('--pos', pos.toFixed(3));
           for (const { a } of items) {
             if (a === best) a.setAttribute('aria-current', 'location');
             else a.removeAttribute('aria-current');
@@ -216,13 +217,13 @@ const legal = [
     flex-wrap: wrap;
     gap: 0.25rem 1.5rem;
   }
-  /* Home page: extra room so a word can grow to 1.5 times without touching its neighbours */
+  /* Home page: extra room so a word can grow to 1.75 times without touching its neighbours */
   :global(html.section-nav) nav ul {
-    gap: 0.25rem 2.5rem;
+    gap: 0.25rem 3.5rem;
   }
   nav a {
     display: inline-block;
-    transform: scale(calc(1 + 0.5 * var(--grow, 0)));
+    transform: scale(calc(1 + 0.75 * var(--grow, 0)));
     transform-origin: center;
     font-family: var(--sans);
     font-weight: 500;
@@ -235,13 +236,43 @@ const legal = [
   nav a:hover {
     border-bottom-color: var(--stone);
   }
-  nav a[aria-current] {
+  /* Home page: no underlines at all, the size change does the job */
+  :global(html.section-nav) nav a {
+    border-bottom-color: transparent;
+  }
+  /* Other pages: a blue underline marks where you are. The home page uses size instead. */
+  nav a[aria-current='page'] {
     border-bottom-color: var(--blue);
   }
-  /* Phones, home page: the nav is replaced by the big sticky section labels */
+  /* Phones, home page: one word at a time in a window the height of one word. The column of
+     words moves up by --pos words (set by the script below as you scroll). */
   @media (max-width: 48rem) {
+    :global(html.section-nav) .bar {
+      flex-wrap: nowrap;
+    }
     :global(html.section-nav) nav {
-      display: none;
+      height: 2.6rem;
+      overflow: clip;
+    }
+    :global(html.section-nav) nav ul {
+      flex-direction: column;
+      flex-wrap: nowrap;
+      align-items: flex-end;
+      gap: 0;
+      transform: translateY(calc(-2.6rem * var(--pos, -1)));
+    }
+    :global(html.section-nav) nav li {
+      height: 2.6rem;
+      display: flex;
+      align-items: center;
+    }
+    :global(html.section-nav) nav a {
+      transform: none;
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      padding: 0;
+      border: 0;
     }
   }
   .site-footer {
