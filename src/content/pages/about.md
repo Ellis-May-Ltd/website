@@ -1,16 +1,28 @@
 ---
-title: About
-intro: I'm Perry, a service designer based in Bristol. I help teams make sense of complicated services and then build what makes them simpler.
+title: About me
+intro: Hi, I’m Perry. I’m a business and technology consultant with 11 years of hands-on experience in the public and private sectors. I’ve worked in central government and defence, and with everything from small businesses to big banks and credit firms.
 ---
 
-Ellis May Consulting is my independent consultancy. I work with UK government programmes on service design, user research and requirements, and with small businesses on the systems and websites that keep them running.
+Whatever the project, I stick to four simple principles. They guide how I approach complicated problems and which tools and techniques I use. Think of them as scaffolding: they don't build the house, but nothing gets built well without them.
 
-## How I work
+### Make complexity easy to see
 
-Most of my work starts with something tangled: a service that crosses several organisations, a process nobody has written down, or admin spread across too many tools. I start by mapping how things really work today, with the people who do the work. Then I turn that into something clear that a team can build, test and run.
+Problems are rarely simple, so talking about them often isn't either. My job is to lay them out clearly, whether a problem impacts the whole organisation or just one individual, so everyone can talk about it easily. When a problem is illustrated well, everyone understands it the same way and nobody has to sit through the same lengthy, convoluted conversation twice.
 
-On government programmes, that means service design, coordinating research, writing user stories and API specifications, and helping policy and delivery teams understand each other. For small businesses, it means connecting tools so the repetitive work happens by itself.
+### Break it down, then deliver it bit by bit
 
-## Working with me
+I break big problems into smaller pieces that fit together, whether that's a project, a workstream or a whole business. But breaking things down only helps if you then tackle the pieces one at a time. If you try to do everything at once, you lose the point of breaking it down to begin with.
 
-I'm based in Bristol and work across the UK, remotely or on site. If you've got something complicated that needs to become clear, [get in touch](/#contact).
+### Agree priorities up front
+
+Before work starts, we agree how we'll decide what comes first: user impact, revenue, dependencies, a legal deadline or whatever matters most to you. That way the order isn't up for debate every week. If someone disagrees with it, we look at the criteria again together, and any outcome of that is useful too.
+
+### Work in the open
+
+I test ideas with the people they affect, early and often. I try as much as possible to do my work in front of you instead of disappearing and coming back with a finished document. You see my thinking as it develops, we catch wrong assumptions quickly, and your team learns along the way.
+
+These principles don't tie me to particular tools or techniques. Those will always vary based on the situation and what will actually work in your organisation.
+
+### Working with me
+
+I'm based in Bristol and work across the UK, remotely or on site. If you've got something complex that needs clarity, [get in touch](/#contact).

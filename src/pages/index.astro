@@ -5,10 +5,14 @@
 import Base from '../layouts/Base.astro';
 import ClarityLines from '../components/ClarityLines.astro';
 import ClarityHeadline from '../components/ClarityHeadline.astro';
+import { getEntry, render } from 'astro:content';
 import { getServices } from '../lib/content';
 import { site } from '../site.config';
 
 const services = await getServices();
+const about = await getEntry('pages', 'about');
+if (!about) throw new Error('src/content/pages/about.md is missing');
+const { Content: AboutContent } = await render(about);
 ---
 
 <Base>
@@ -21,10 +25,13 @@ const services = await getServices();
     </div>
   </section>
 
-  <section id="about" class="section placeholder" aria-labelledby="about-title">
+  <section id="about" class="section about" aria-labelledby="about-title">
     <div class="wrap">
       <h2 id="about-title" class="visually-hidden">About me</h2>
-      <p class="coming-soon">About me coming soon</p>
+      <div class="prose">
+        {about.data.intro && <p class="lede">{about.data.intro}</p>}
+        <AboutContent />
+      </div>
     </div>
   </section>
 
@@ -123,6 +130,14 @@ const services = await getServices();
   /* Sections */
   .section {
     border-top: 1px solid var(--stone);
+  }
+
+  /* About me: text from src/content/pages/about.md */
+  .about {
+    padding-block: clamp(3.5rem, 8vw, 6rem);
+  }
+  .about .lede {
+    color: var(--ink);
   }
 
   /* "Coming soon" sections are a fixed height, about the height of Services on a laptop, so
