@@ -21,8 +21,6 @@ I will work with you to agree how we’ll decide the order of activities. This w
 
 I test ideas with the people they affect, early and often. I try as much as possible to do my work in front of you instead of disappearing and coming back with a finished document. You see my thinking as it develops, we catch wrong assumptions quickly, and your team learns along the way.
 
-These principles don't tie me to particular tools or techniques. Those will always vary based on the situation and what will actually work in your organisation.
-
 ### Working with me
 
 I'm based in Bristol and work across the UK, remotely or on site. If you are interested in working with me, [get in touch](/#contact).
