@@ -25,4 +25,4 @@ These principles don't tie me to particular tools or techniques. Those will alwa
 
 ### Working with me
 
-I'm based in Bristol and work across the UK, remotely or on site. If you've got something complex that needs clarity, [get in touch](/#contact).
+I'm based in Bristol and work across the UK, remotely or on site. If you are interested in working with me, [get in touch](/#contact).
