@@ -7,7 +7,7 @@ Whatever the project, I stick to four simple principles. They guide how I approa
 
 ### Make complexity easy to see
 
-Problems are rarely simple, so talking about them often isn't either. My job is to lay them out clearly, whether a problem impacts the whole organisation or just one individual, so everyone can talk about it easily. When a problem is illustrated well, everyone understands it the same way and nobody has to sit through the same lengthy, convoluted conversation twice.
+Problems are rarely simple, so talking about them often isn't either. My job is to lay them out clearly, whether a problem impacts the whole organisation or just one individual. When a problem is illustrated well, everyone understands it the same way and nobody has to sit through the same lengthy, convoluted conversation twice.
 
 ### Break it down, then deliver it bit by bit
 
