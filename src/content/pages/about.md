@@ -15,7 +15,7 @@ I break big problems into smaller pieces that fit together, whether that's a pro
 
 ### Agree priorities up front
 
-I will work with you to agree how we’ll decide the order of activities. This will be based on objective criteria, such as user impact, revenue, dependencies, a legal deadline or whatever matters most to you. If anyone questions the order, we revisit the rules that set it, not the order itself. This takes the subjectivity out and keeps the conversation focused on your overall goals and strategy.
+I will work with you to agree how we’ll decide the order of activities. This will be based on objective criteria, such as user impact, revenue, dependencies, a legal deadline or whatever matters most to you. If anyone questions the order, we revisit the rules that set it, not the order itself. This takes the subjectivity out and keeps the conversation focused on your overall goals and strategy. Nothing is set in stone, either. As we learn more, we refine the criteria, and that's exactly what they're there for.
 
 ### Make <span class="accent">clarity</span> easy to see
 
