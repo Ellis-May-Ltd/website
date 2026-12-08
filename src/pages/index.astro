@@ -139,6 +139,11 @@ const { Content: AboutContent } = await render(about);
   .about .lede {
     color: var(--ink);
   }
+  /* A word picked out in the blue of the lines animation (only on headings: blue is too faint
+     for body text). In about.md, write <span class="accent">word</span>. */
+  .about :global(.accent) {
+    color: var(--blue);
+  }
 
   /* "Coming soon" sections are a fixed height, about the height of Services on a laptop, so
      scrolling through them (and the nav growing and shrinking) feels even. Shorter on phones. */

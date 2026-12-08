@@ -15,9 +15,9 @@ I break big problems into smaller pieces that fit together, whether that's a pro
 
 ### Agree priorities up front
 
-Before work starts, we agree how we'll decide what comes first: user impact, revenue, dependencies, a legal deadline or whatever matters most to you. That way the order isn't up for debate every week. If someone disagrees with it, we look at the criteria again together, and any outcome of that is useful too.
+I will work with you to agree how we’ll decide what comes first. This will be based on objective criteria: user impact, revenue, dependencies, a legal deadline or whatever matters most to you. That way the priority of these small pieces of the puzzle isn’t up for debate every week. However, if someone disagrees with it, we look at the criteria again together. That in itself is a useful activity.
 
-### Make clarity easy to see
+### Make <span class="accent">clarity</span> easy to see
 
 I test ideas with the people they affect, early and often. I try as much as possible to do my work in front of you instead of disappearing and coming back with a finished document. You see my thinking as it develops, we catch wrong assumptions quickly, and your team learns along the way.
 
@@ -25,4 +25,4 @@ These principles don't tie me to particular tools or techniques. Those will alwa
 
 ### Working with me
 
-I'm based in Bristol and work across the UK, remotely or on site. If you've got something complex that needs clarity, [get in touch](/#contact).
+I'm based in Bristol and work across the UK, remotely or on site. If you are interested in working with me, [get in touch](/#contact).
