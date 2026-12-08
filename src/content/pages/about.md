@@ -17,7 +17,7 @@ I break big problems into smaller pieces that fit together, whether that's a pro
 
 Before work starts, we agree how we'll decide what comes first: user impact, revenue, dependencies, a legal deadline or whatever matters most to you. That way the order isn't up for debate every week. If someone disagrees with it, we look at the criteria again together, and any outcome of that is useful too.
 
-### Work in the open
+### Make clarity easy to see
 
 I test ideas with the people they affect, early and often. I try as much as possible to do my work in front of you instead of disappearing and coming back with a finished document. You see my thinking as it develops, we catch wrong assumptions quickly, and your team learns along the way.
 
