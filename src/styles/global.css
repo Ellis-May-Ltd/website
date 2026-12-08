@@ -158,6 +158,137 @@ img {
   font-style: italic;
 }
 
+/* Principles in About me: each has a diagram on the right (underneath on phones) and a slider
+   that is also the dividing line below it. Markup: src/lib/rehype-principles.mjs. Drawing and
+   the slider's pulse: src/scripts/principle-diagrams.js. */
+#about .prose {
+  max-width: none;
+}
+#about .prose > :not(.principle, .lede) {
+  max-width: var(--measure);
+}
+.principle {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: clamp(1.5rem, 4vw, 3.5rem);
+  row-gap: clamp(1rem, 3vw, 2rem);
+  align-items: center;
+  margin: clamp(2rem, 4vw, 3rem) 0;
+}
+.principle.is-ready {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+.principle-text {
+  max-width: var(--measure);
+}
+.prose .principle-text h3 {
+  margin-top: 0;
+}
+.principle-text p:last-child {
+  margin-bottom: 0;
+}
+.principle-figure {
+  margin: 0;
+}
+.principle-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 48 / 26;
+}
+.principle-svg text {
+  font: 700 10px var(--sans);
+}
+.principle-svg .fN { fill: var(--navy); }
+.principle-svg .fB { fill: var(--blue); }
+.principle-svg .fS { fill: var(--stone); }
+.principle-svg .fW { fill: var(--surface); }
+.principle-svg .fG { fill: var(--grey); }
+.principle-svg .sN { stroke: var(--navy); }
+.principle-svg .sB { stroke: var(--blue); }
+.principle-svg .sS { stroke: var(--stone); }
+.principle-svg .sW { stroke: var(--surface); }
+.principle-svg .sG { stroke: var(--grey); }
+
+/* The slider: a thin stone line that turns navy behind the dot as it's dragged. It keeps a 44px
+   tall touch area. --v is the filled share, set by the script. */
+.principle-track {
+  grid-column: 1 / -1;
+  position: relative;
+}
+.principle-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+  --v: 0%;
+}
+.principle-slider::-webkit-slider-runnable-track {
+  height: 2px;
+  background: linear-gradient(to right, var(--navy) var(--v), var(--stone) var(--v));
+}
+.principle-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  margin-top: -9px;
+  border-radius: 50%;
+  background: var(--navy);
+  border: 4px solid var(--paper);
+  box-shadow: 0 0 0 1.5px var(--navy);
+}
+.principle-slider::-moz-range-track {
+  height: 2px;
+  background: var(--stone);
+}
+.principle-slider::-moz-range-progress {
+  height: 2px;
+  background: var(--navy);
+}
+.principle-slider::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--navy);
+  border: 4px solid var(--paper);
+  box-shadow: 0 0 0 1.5px var(--navy);
+}
+/* A blue ring that pulses twice from the dot the first time the slider comes into view */
+.principle-pulse {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  width: 20px;
+  height: 20px;
+  margin: -10px 0 0 -10px;
+  border: 2px solid var(--blue);
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+}
+.principle.is-pulsing .principle-pulse {
+  animation: principle-pulse 1.4s ease-out 2;
+}
+@keyframes principle-pulse {
+  from {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+@media (max-width: 48rem) {
+  .principle.is-ready {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 /* Mermaid diagrams */
 .diagram {
   margin: 2rem 0;

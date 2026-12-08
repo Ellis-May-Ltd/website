@@ -5,14 +5,16 @@
 import Base from '../layouts/Base.astro';
 import ClarityLines from '../components/ClarityLines.astro';
 import ClarityHeadline from '../components/ClarityHeadline.astro';
-import { getEntry, render } from 'astro:content';
+import { getEntry } from 'astro:content';
 import { getServices } from '../lib/content';
+import { addPrinciples } from '../lib/principles';
 import { site } from '../site.config';
 
 const services = await getServices();
 const about = await getEntry('pages', 'about');
 if (!about) throw new Error('src/content/pages/about.md is missing');
-const { Content: AboutContent } = await render(about);
+// The principles each get a diagram and slider (see src/lib/principles.ts)
+const aboutHtml = addPrinciples(about.rendered?.html ?? '');
 ---
 
 <Base>
@@ -30,7 +32,7 @@ const { Content: AboutContent } = await render(about);
       <h2 id="about-title" class="visually-hidden">About me</h2>
       <div class="prose">
         {about.data.intro && <p class="lede">{about.data.intro}</p>}
-        <AboutContent />
+        <Fragment set:html={aboutHtml} />
       </div>
     </div>
   </section>
@@ -99,6 +101,11 @@ const { Content: AboutContent } = await render(about);
     </div>
   </section>
 </Base>
+
+<script>
+  // The diagram and slider beside each principle in About me
+  import '../scripts/principle-diagrams.js';
+</script>
 
 <style>
   /* Bold, full-screen hero (the header is about 5.75rem tall on desktop) */
