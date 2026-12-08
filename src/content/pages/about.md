@@ -15,7 +15,7 @@ I break big problems into smaller pieces that fit together, whether that's a pro
 
 ### Agree priorities up front
 
-Before work starts, we agree how we'll decide what comes first: user impact, revenue, dependencies, a legal deadline or whatever matters most to you. That way the order isn't up for debate every week. If someone disagrees with it, we look at the criteria again together, and any outcome of that is useful too.
+I will work with you to agree how we’ll decide what comes first. This will be based on objective criteria: user impact, revenue, dependencies, a legal deadline or whatever matters most to you. That way the priority of these small pieces of the puzzle isn’t up for debate every week. However, if someone disagrees with it, we look at the criteria again together. That in itself is a useful activity.
 
 ### Make clarity easy to see
 

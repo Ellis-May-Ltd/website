@@ -34,7 +34,9 @@
   /* Sized so the c's ring is exactly the header logo's ring: the logo is 3rem wide, its ring's
      outer radius is 96/196 of that, and the c's outer radius is 0.292em. The negative margin
      lines the ring's left edge up with the logo ring's left edge. */
+  /* "clarity." is in the blue of the lines animation (large text, so it meets contrast) */
   .big {
+    color: var(--blue);
     font-size: calc(3rem * 96 / 196 / 0.292);
     line-height: 1;
     margin-top: 0.05em;
@@ -57,8 +59,9 @@
     const root = document.documentElement;
     const cssScroll = CSS.supports('animation-timeline: scroll()');
 
-    // The logo mark. Ring A is drawn at the font's weight (what the c looks like); ring B is the
-    // logo's own ring (public/brand/ellismay-mark-light.svg). A fades into B as it docks.
+    // The logo mark. Ring A is drawn at the font's weight and in the c's blue (what the c looks
+    // like); ring B is the logo's own navy ring (public/brand/ellismay-mark-light.svg). A fades
+    // into B as it docks, so the c turns navy as it lands.
     const sw = (96 * G.stroke) / G.R;
     const r = 96 - sw / 2;
     const a = (32 * Math.PI) / 180;
@@ -67,7 +70,7 @@
     mark.className = 'cdock';
     mark.setAttribute('aria-hidden', 'true');
     mark.innerHTML = `<div class="cdock-pin"><svg class="cdock-mark" viewBox="22 22 196 196">
-      <path class="cdock-a" fill="none" stroke="#13254A" stroke-width="${sw}" d="M${x} ${120 - r * Math.sin(a)} A${r} ${r} 0 1 0 ${x} ${120 + r * Math.sin(a)}"/>
+      <path class="cdock-a" fill="none" stroke="#2F6FED" stroke-width="${sw}" d="M${x} ${120 - r * Math.sin(a)} A${r} ${r} 0 1 0 ${x} ${120 + r * Math.sin(a)}"/>
       <path class="cdock-b" fill="none" stroke="#13254A" stroke-width="26" d="M190.4 76 A83 83 0 1 0 190.4 164"/>
       <g class="cdock-em" fill="#2F6FED"><rect x="71" y="84" width="16" height="72"/><rect x="71" y="84" width="34" height="16"/><rect x="71" y="112" width="30" height="16"/><rect x="71" y="140" width="34" height="16"/><polygon points="113,156 113,84 130,84 141,104 152,84 169,84 169,156 153,156 153,113 144,130 138,130 129,113 129,156"/></g>
     </svg></div>`;
