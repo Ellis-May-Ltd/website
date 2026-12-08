@@ -4,7 +4,7 @@ export const site = {
   fullName: 'Ellis May Consulting',
   tagline: 'Turning complexity into clarity',
   description:
-    'Service design, user research and practical systems for government teams and small businesses. Based in Bristol, working across the UK.',
+    'Business and technology consultant with 11 years’ experience in the public and private sectors. Based in Bristol, working across the UK.',
   email: 'perry@ellismay.com',
   location: 'Bristol, UK',
   linkedin: '', // e.g. 'https://www.linkedin.com/in/your-name'
