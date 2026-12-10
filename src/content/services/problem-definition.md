@@ -33,11 +33,9 @@ Long queues, complaints and missed deadlines are symptoms. Good problem definiti
 
 Opinions are a starting point, not a conclusion. Good problem definition draws on what people say, what they actually do and what the data shows, and it's honest about where those don't match. Gaps in the evidence are named rather than quietly filled with assumptions.
 
-### It involves the people affected in defining it
+### It involves the right people
 
-The people closest to a problem usually understand it best, yet they're often the last to be asked. That includes the people who use a service, the staff who run it and the teams who will have to support whatever comes next.
-
-Good problem definition doesn't just ask them for information and then disappear to write it up. It involves them in the work of defining the problem itself, taking them on the journey rather than presenting them with a finished answer. Early drafts are shared while they're still rough, people can see how the thinking is developing, and they help shape the problem statement as it forms. Misunderstandings are caught before they're built into the plan, and the people affected recognise the final statement because they helped write it.
+The people closest to a problem usually understand it best, so good problem definition involves them in defining it, not just in answering questions. That means the people who use a service, the staff who run it and the teams who will support whatever comes next. Sharing rough early drafts takes them on the journey, catches misunderstandings early and means they recognise the final statement because they helped shape it.
 
 ### It's easy to see
 
