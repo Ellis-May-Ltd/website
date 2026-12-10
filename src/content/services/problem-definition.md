@@ -12,9 +12,9 @@ It brings together three things: the root issue, the goals of the organisation, 
 
 ## Why it matters
 
-When a problem hasn't been defined, people tend to solve the version of it they can see from where they sit. Leaders see cost. Operational staff see workarounds. Users see delays. Technical teams see ageing systems. Each view is real, but none of them is the whole picture.
+When a problem hasn't been defined, teams tend to solve the version of it they see from their own perspective. Leaders see cost. Operational staff see workarounds. Users see delays. Technical teams see ageing systems. Effective problem statements bring these different perspectives together, so that everyone is working towards a common root cause or opportunity.
 
-Skipping this step usually shows up later, and it's expensive when it does:
+Ineffective or, worse still, non-existent problem statements show up later, and it's expensive when they do:
 
 - work gets built that meets the brief but doesn't fix the problem
 - the scope keeps growing because nobody agreed where it ended
@@ -33,9 +33,11 @@ Long queues, complaints and missed deadlines are symptoms. Good problem definiti
 
 Opinions are a starting point, not a conclusion. Good problem definition draws on what people say, what they actually do and what the data shows, and it's honest about where those don't match. Gaps in the evidence are named rather than quietly filled with assumptions.
 
-### It involves the people affected
+### It involves the people affected in defining it
 
-The people closest to a problem usually understand it best, yet they're often the last to be asked. That includes the people who use a service, the staff who run it and the teams who will have to support whatever comes next. Sharing early drafts with them catches misunderstandings before they're built into the plan.
+The people closest to a problem usually understand it best, yet they're often the last to be asked. That includes the people who use a service, the staff who run it and the teams who will have to support whatever comes next.
+
+Good problem definition doesn't just ask them for information and then disappear to write it up. It involves them in the work of defining the problem itself, taking them on the journey rather than presenting them with a finished answer. Early drafts are shared while they're still rough, people can see how the thinking is developing, and they help shape the problem statement as it forms. Misunderstandings are caught before they're built into the plan, and the people affected recognise the final statement because they helped write it.
 
 ### It's easy to see
 
@@ -53,6 +55,10 @@ A problem statement that names a solution, such as "we need a new system", has a
 
 Agreeing early what a good outcome looks like, and how you'd recognise it, gives everyone the same test to apply to every later decision. It also gives you a fair, open basis for deciding what comes first, so priorities don't come down to whoever argues hardest.
 
+### It's revisited as you learn more
+
+A problem statement is the best understanding at the time, not a fixed truth. As work goes on, new context comes to light: research turns up something unexpected, a constraint changes or an assumption turns out to be wrong. Good problem definition is revisited regularly and updated where the new knowledge changes the picture, so the work stays pointed at the real problem rather than the one first written down.
+
 ## What you come away with
 
 The exact outputs depend on the size and type of problem, but they usually include:
@@ -63,8 +69,4 @@ The exact outputs depend on the size and type of problem, but they usually inclu
 - the assumptions still to test and the questions still open
 - an agreed way of judging success and setting priorities
 
-Above all, you come away with a shared understanding. People can disagree about how to fix a problem, and that's healthy. The trouble starts when people disagree about what the problem is and don't realise it.
-
-## What comes next
-
-Once the problem is clear, the next step is usually to look at how things work today and what people need from a solution. That's where [process modelling](/#services) and [requirements elicitation](/#services) come in.
+Above all, you come away with the intangible benefit of a shared understanding. People can disagree about how to fix a problem, and that's healthy. The trouble starts when people disagree about what the problem is and don't realise it.
