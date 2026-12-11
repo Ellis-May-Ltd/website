@@ -10,6 +10,9 @@ const { title, description = site.description } = Astro.props;
 const pageTitle = title ? `${title} | ${site.fullName}` : `${site.fullName} | ${site.tagline}`;
 const path = Astro.url.pathname;
 const year = new Date().getFullYear();
+// Pages inside a section (e.g. /services/problem-definition/) keep that section's nav word
+// grown, as it is on the home page when you scroll to it
+const sectionIndex = nav.findIndex((item) => item.href === `/#${path.split('/')[1]}`);
 const legal = [
   site.legalName,
   site.companyNumber && `Registered in England and Wales, company number ${site.companyNumber}`,
@@ -18,7 +21,7 @@ const legal = [
 ---
 
 <!doctype html>
-<html lang="en-GB">
+<html lang="en-GB" class={sectionIndex >= 0 ? 'section-nav' : undefined}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -44,11 +47,15 @@ const legal = [
           <img id="siteLogo" src="/brand/ellismay-mark-light.svg" alt={`${site.fullName}, home`} width="48" height="48" />
         </a>
         <nav aria-label="Main">
-          <ul>
+          <ul style={sectionIndex >= 0 ? `--pos: ${sectionIndex}` : undefined}>
             {
-              nav.map((item) => (
+              nav.map((item, i) => (
                 <li>
-                  <a href={item.href} aria-current={path.startsWith(item.href) ? 'page' : undefined}>
+                  <a
+                    href={item.href}
+                    aria-current={i === sectionIndex ? 'page' : undefined}
+                    style={i === sectionIndex ? '--grow: 1' : undefined}
+                  >
                     {item.label}
                   </a>
                 </li>
@@ -96,7 +103,11 @@ const legal = [
         .map((a) => ({ a, section: document.getElementById(a.hash.slice(1)) }))
         .filter((i): i is { a: HTMLAnchorElement; section: HTMLElement } => !!i.section);
 
-      if (header && list && items.length) {
+      // Pages inside a section have their word grown already (see sectionIndex above): they
+      // only need the size fitting, not the scrolling
+      const inSection = document.documentElement.classList.contains('section-nav');
+
+      if (header && list && (items.length || inSection)) {
         document.documentElement.classList.add('section-nav');
         const clamp = (n: number) => Math.max(0, Math.min(1, n));
 
@@ -158,14 +169,16 @@ const legal = [
             requestAnimationFrame(update);
           }
         };
-        window.addEventListener('scroll', queue, { passive: true });
         window.addEventListener('resize', () => {
           fit();
-          queue();
+          if (items.length) queue();
         });
         fit();
         document.fonts.ready.then(fit);
-        update();
+        if (items.length) {
+          window.addEventListener('scroll', queue, { passive: true });
+          update();
+        }
       }
 
       // Draw any Mermaid diagrams on the page. The library only loads when a diagram exists.
@@ -289,10 +302,6 @@ const legal = [
   }
   nav a:hover {
     border-bottom-color: var(--stone);
-  }
-  /* Other pages: a blue underline marks where you are. The home page uses size instead. */
-  nav a[aria-current='page'] {
-    border-bottom-color: var(--blue);
   }
   /* Phones, home page: one word at a time in a window the height of one word. The column of
      words moves up by --pos words (set by the script below as you scroll). */
